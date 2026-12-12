@@ -21,12 +21,12 @@ import kotlin.math.roundToInt
 object MainTabsV2Helper {
     const val ICON_SIZE = 24f
     const val LABEL_GAP = 6f
-    const val LABEL_TEXT_SIZE = 13f
+    const val LABEL_TEXT_SIZE = PebbleNavigation.LABEL_SIZE
     private const val PILL_SIDE_PADDING = 16f
     private const val INACTIVE_WIDTH = 52f
     private const val MIN_INACTIVE_WIDTH = 36f
     private const val SCREEN_SIDE_RESERVE = 56f
-    private const val PILL_ALPHA = 0.16f
+    private const val PILL_ALPHA = PebbleNavigation.INDICATOR_ALPHA
     private const val PILL_APPEAR_SCALE_X = 0.9f
     private const val BADGE_X_OFFSET = 11f
     private const val BADGE_Y_OFFSET = 6f
@@ -130,7 +130,8 @@ object MainTabsV2Helper {
         paint.color = Theme.multAlpha(color, PILL_ALPHA * alpha)
         canvas.save()
         canvas.scale(lerp(PILL_APPEAR_SCALE_X, 1f, factor), 1f, visualWidth / 2f, height / 2f)
-        canvas.drawRoundRect(pillRect, height / 2f, height / 2f, paint)
+        val radius = PebbleNavigation.pillRadius(height)
+        canvas.drawRoundRect(pillRect, radius, radius, paint)
         canvas.restore()
     }
 }

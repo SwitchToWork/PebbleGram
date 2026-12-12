@@ -82,6 +82,7 @@ Colour, radius and body size are the parts of Pebble that reach every screen thr
 - Chat bubbles get Pebble's corner scale but not the artwork-derived palette; the sage values are used everywhere instead of being read out of the chat wallpaper.
 - Pebble's pill-shaped segmented controls and stat rows have no Telegram equivalent to hang off.
 - Button *labels and padding* are still Telegram's; only the shape, fill and icons are Pebble's.
+- The action bar and the folder tabs keep Telegram's layout; they wear Pebble's colours and radii, not its grouping.
 
 
 ## Buttons
@@ -112,6 +113,37 @@ What this does not do is rebuild a button's internals — Telegram's buttons are
 Each SVG is the glyph's path data with the set's `translate(0, 960)` group preserved, so shapes sit on the same optical grid as in PebbleTube. Pack id `pebble`, name `Pebble`; it shows up in Settings → entinyGram → icon packs alongside Solar and can be switched on and off without a rebuild.
 
 The 10 slots left stock are the ones with no counterpart in the glyph set: the QR pair, the fingerprint, and the emoji category glyphs for pets, food and travel. Telegram falls back to its own drawable for a slot the pack does not define, so a missing entry costs nothing but the icon stays stock.
+
+## Navigation
+
+Pebble's navigation is a slab, not a bar: one card radius, floating on the tinted page, with the chosen segment filled by the accent's whisper and everything else in muted ink. No shadow, no one-pixel divider.
+
+The numbers live in one place — `src/fork/helpers/theme/PebbleNavigation.kt` — so the tab bar, the drawer and anything added later read from the same tokens the way colour reads from `PebblePalette`.
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| `BAR_RADIUS` | 28dp | the tab bar slab, the drawer sheet |
+| `PANEL_RADIUS` | 22dp | a row group inside the drawer |
+| `TILE_RADIUS` | 18dp | a tile or row that is not a card |
+| `INDICATOR_ALPHA` | 0.16 | the wash behind the chosen tab |
+| `LABEL_SIZE` | 13sp | tab labels |
+| `ICON_SIZE` | 24dp | tab glyphs |
+| `pillRadius(h)` | h / 2 | a pill is always half the height of what wears it |
+
+What changed in the app, all in fork sources — no patch, because these files are entinyGram's own:
+
+| File | Before | After |
+| --- | --- | --- |
+| `M3MainTabsHelper.kt` | bar scrim radius 16dp, indicator wash 0.20 | **28dp** card slab, indicator 0.16 |
+| `MainTabsV2Helper.kt` | pill alpha 0.16, radius inlined as `height / 2f` | alpha and label size from the tokens, radius via `pillRadius` |
+| `DrawerAccountRowBackground.kt` | row radius 14dp | **22dp**, the panel radius |
+| `DrawerSwipeController.kt` | drawer sheet corner 16dp | **28dp**, the card radius |
+
+Both tab implementations now agree on the slab radius: the classic bar was already 28, the Material 3 one was 16, and the settings preview cell follows whichever is active.
+
+Why the chosen tab is a wash and not a solid fill: Pebble fills a chosen segment with the accent, but the icon and label on top are drawn by Telegram's own tab views in the theme's ink. A solid accent pill would put dark ink on a dark green fill. At 0.16 the accent still reads as the choice, and the ink stays legible in all three variants — the same reason Pebble's `soft` role exists.
+
+Still stock: the action bar (it inherits Pebble's colours and radii but not the flat-slab grouping), tab label weight, and the iOS-style navigation variants that ship as their own patches.
 
 ## Verification
 

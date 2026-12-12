@@ -528,7 +528,8 @@ class DrawerSwipeController(private val host: DrawerLayoutContainer) {
     companion object {
         private const val EDGE_SAFE_ZONE_DP = 25
         private const val EXCLUSION_HEIGHT_DP = 200
-        private const val CORNER_RADIUS_DP = 16f
+        // Pebble card radius (PebbleNavigation.BAR_RADIUS), literal to stay compile-time
+        private const val CORNER_RADIUS_DP = 28f
         private const val BACK_GROW_X_DP = 12f
         private const val BACK_SHRINK_X_DP = 24f
         private const val BACK_SHRINK_Y_DP = 48f

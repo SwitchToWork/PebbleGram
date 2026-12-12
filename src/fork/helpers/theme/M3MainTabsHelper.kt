@@ -39,10 +39,11 @@ object M3MainTabsHelper {
     const val BADGE_HORIZONTAL_OFFSET = 12f
     const val BADGE_VERTICAL_OFFSET = 14f
     const val BADGE_CENTER_X_OFFSET = ICON_SIZE / 2f - (BADGE_HORIZONTAL_OFFSET - BADGE_SIZE / 2f)
-    const val SCRIM_RADIUS = 16
+    // Pebble: the bar is a card, not a 16dp pill
+    const val SCRIM_RADIUS = PebbleNavigation.BAR_RADIUS
     const val DIVIDER_HEIGHT_PX = 1
 
-    private const val INDICATOR_ALPHA = 0.2f
+    private const val INDICATOR_ALPHA = PebbleNavigation.INDICATOR_ALPHA
     private const val INDICATOR_APPEAR_SCALE_X = 0.92f
     private const val SCRIM_INSET = 4f
     private const val RIPPLE_ALPHA = 0.1f

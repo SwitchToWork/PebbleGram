@@ -145,6 +145,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE088 | cpu pill | removed | dropped from the pill stack; reason not recorded (d2b8b7bab) (2026-09-17) |
 | FE194 | pebble theme | active | the sage design language from Pebblify and PebbleTube as three bundled themes (pebble_light, pebble_dark, pebble_black, 808 keys each), booted by default; snap every rounded rect to 18, 22 or 28 and the phone body size to 15sp - *inspired by Pebblify and PebbleTube*. see PEBBLE.md |
 | FE195 | pebble icons and buttons | active | the Pebble icon pack (411 slots mapped from the Material Symbols Rounded set in PebbleTube, shipped as assets/icon_packs/pebble.icons and selectable in the icon pack picker) and Pebble button geometry (every small-cornered selector drawable becomes a 24dp pill) - *inspired by Pebblify and PebbleTube*. see PEBBLE.md |
+| FE196 | pebble navigation | active | the tab bar, the drawer sheet and the drawer rows read their radii, label size and chosen-tab wash from PebbleNavigation: 28dp slab, 22dp panel, 0.16 accent wash, 13sp labels - *inspired by Pebblify and PebbleTube*. see PEBBLE.md |
 
 ### profile & identity
 

@@ -27,6 +27,7 @@ class DrawerAccountRowBackground : LayerDrawable(
 
     private companion object {
         const val INSET_V_DP = 2f
-        const val RADIUS_DP = 14f
+        // Pebble panel radius (PebbleNavigation.PANEL_RADIUS); kept literal so it stays a compile-time constant
+        const val RADIUS_DP = 22f
     }
 }
