@@ -399,7 +399,7 @@ index d88f58aa8d..7911e1070b 100644
      buildToolsVersion '36.0.0'
 +    ndkVersion "27.2.12479018"
  
-     defaultConfig.applicationId = "ua.entaytion.entinygram"
+     defaultConfig.applicationId = "app.pebblegram"
  
 +    sourceSets.main.jniLibs.srcDirs = ['../TMessagesProj/jni/']
  
