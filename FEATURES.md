@@ -143,6 +143,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE086 | retro mode | removed | retro views (2026-10-21) |
 | FE087 | chat list card sections | removed | never worked properly, forum cards stayed (2026-11-01) |
 | FE088 | cpu pill | removed | dropped from the pill stack; reason not recorded (d2b8b7bab) (2026-09-17) |
+| FE194 | pebble theme | active | the sage design language from Pebblify and PebbleTube as three bundled themes (pebble_light, pebble_dark, pebble_black, 808 keys each), booted by default; snap every rounded rect to 18, 22 or 28 and the phone body size to 15sp - *inspired by Pebblify and PebbleTube*. see PEBBLE.md |
 
 ### profile & identity
 

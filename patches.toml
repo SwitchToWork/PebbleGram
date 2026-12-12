@@ -3769,3 +3769,8 @@ message = "Restore joined and returning chats and update their order after sendi
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-12T09:45:31+02:00"
 message = "Hide selected forum topics locally and let users restore them."
+
+[patches."appearance/pebble-theme.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-13T10:00:00+05:30"
+message = "Pebble design language: sage light/dark/black themes as the default, 28/22/18 radii, 15sp body"

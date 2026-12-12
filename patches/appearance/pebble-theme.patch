@@ -1,0 +1,147 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
+index 6ca02c7..33c4198 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java
+@@ -315,7 +315,7 @@ public class SharedConfig {
+     public static boolean allowBigEmoji;
+     public static boolean useSystemEmoji;
+     public static boolean useSystemBoldFont;
+-    public static int fontSize = 16;
++    public static int fontSize = 15;
+     public static boolean fontSizeIsDefault;
+     public static int bubbleRadius = 17;
+     public static int ivFontSize = 16;
+@@ -608,7 +608,7 @@ public class SharedConfig {
+             inappCamera = preferences.getBoolean("inappCamera", true);
+             hasCameraCache = preferences.contains("cameraCache");
+             repeatMode = preferences.getInt("repeatMode", 0);
+-            fontSize = preferences.getInt("fons_size", AndroidUtilities.isTablet() && !AndroidUtilities.isFold() ? 18 : 16);
++            fontSize = preferences.getInt("fons_size", AndroidUtilities.isTablet() && !AndroidUtilities.isFold() ? 18 : 15);
+             fontSizeIsDefault = !preferences.contains("fons_size");
+             bubbleRadius = preferences.getInt("bubbleRadius", 17);
+             ivFontSize = preferences.getInt("iv_font_size", fontSize);
+@@ -704,7 +704,7 @@ public class SharedConfig {
+     public static void updateTabletConfig() {
+         if (fontSizeIsDefault) {
+             SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
+-            fontSize = preferences.getInt("fons_size", AndroidUtilities.isTablet() && !AndroidUtilities.isFold() ? 18 : 16);
++            fontSize = preferences.getInt("fons_size", AndroidUtilities.isTablet() && !AndroidUtilities.isFold() ? 18 : 15);
+             ivFontSize = preferences.getInt("iv_font_size", fontSize);
+         }
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index 806a860..b3e329a 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -1388,9 +1388,9 @@ public class Theme {
+             if (isDark != UNKNOWN) {
+                 return isDark == DARK;
+             }
+-            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
++            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name) || "Pebble Dark".equals(name) || "Pebble Black".equals(name)) {
+                 isDark = DARK;
+-            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
++            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name) || "Pebble Light".equals(name)) {
+                 isDark = LIGHT;
+             }
+             if (isDark == UNKNOWN) {
+@@ -3900,6 +3900,44 @@ public class Theme {
+             themesDict.put("Monet AMOLED", themeInfo);
+         }
+ 
++        // Pebble: the sage design language, three variants. The palette is read out
++        // of Pebblify/PebbleTube's PebblePalette.sage/sageDark/sagePitch.
++        themeInfo = new ThemeInfo();
++        themeInfo.name = "Pebble Light";
++        themeInfo.assetName = "pebble_light.attheme";
++        themeInfo.previewBackgroundColor = 0xffe9ede2;
++        themeInfo.previewInColor = 0xffffffff;
++        themeInfo.previewOutColor = 0xffe3ead6;
++        themeInfo.sortIndex = 20;
++        themes.add(themeInfo);
++        themesDict.put("Pebble Light", themeInfo);
++
++        themeInfo = new ThemeInfo();
++        themeInfo.name = "Pebble Dark";
++        themeInfo.assetName = "pebble_dark.attheme";
++        themeInfo.previewBackgroundColor = 0xff191c17;
++        themeInfo.previewInColor = 0xff272b23;
++        themeInfo.previewOutColor = 0xff37402c;
++        themeInfo.sortIndex = 21;
++        themes.add(themeInfo);
++        themesDict.put("Pebble Dark", themeInfo);
++
++        themeInfo = new ThemeInfo();
++        themeInfo.name = "Pebble Black";
++        themeInfo.assetName = "pebble_black.attheme";
++        themeInfo.previewBackgroundColor = 0xff000000;
++        themeInfo.previewInColor = 0xff12140f;
++        themeInfo.previewOutColor = 0xff2a3320;
++        themeInfo.sortIndex = 22;
++        themes.add(themeInfo);
++        themesDict.put("Pebble Black", themeInfo);
++
++        // Pebble boots the app: sage by day, the lifted charcoal by night.
++        defaultTheme = themesDict.get("Pebble Light");
++        if (currentNightTheme != null && "Dark Blue".equals(currentNightTheme.getKey())) {
++            currentNightTheme = themesDict.get("Pebble Dark");
++        }
++
+         String themesString = themeConfig.getString("themes2", null);
+ 
+         int remoteVersion = themeConfig.getInt("remote_version", 0);
+@@ -3952,7 +3990,7 @@ public class Theme {
+ 
+             String theme = preferences.getString("theme", null);
+             if ("Default".equals(theme)) {
+-                applyingTheme = themesDict.get("Blue");
++                applyingTheme = themesDict.get("Pebble Light");
+                 applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
+             } else if ("Dark".equals(theme)) {
+                 applyingTheme = themeDarkBlue;
+@@ -3968,8 +4006,7 @@ public class Theme {
+ 
+             theme = preferences.getString("nighttheme", null);
+             if ("Default".equals(theme)) {
+-                applyingTheme = themesDict.get("Blue");
+-                applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
++                currentNightTheme = themesDict.get("Pebble Dark");
+             } else if ("Dark".equals(theme)) {
+                 currentNightTheme = themeDarkBlue;
+                 themeDarkBlue.currentAccentId = 9;
+@@ -4565,7 +4602,26 @@ public class Theme {
+         return new BaseCell.RippleDrawableSafe(colorStateList, defaultDrawable, pressedDrawable);
+     }
+ 
++    /**
++     * Pebble radii: a tile is 18, an inset panel 22, a card 28. Surfaces snap to
++     * the nearest of the three; anything already smaller than 12 (dots, badges,
++     * counters) is left exactly as drawn so circles stay circles.
++     */
++    public static int pebbleRadius(int rad) {
++        if (rad < dp(12)) {
++            return rad;
++        }
++        if (rad < dp(20)) {
++            return dp(18);
++        }
++        if (rad < dp(25)) {
++            return dp(22);
++        }
++        return dp(28);
++    }
++
+     public static ShapeDrawable createRoundRectDrawable(int rad, int defaultColor) {
++        rad = pebbleRadius(rad);
+         ShapeDrawable defaultDrawable = new ShapeDrawable(new RoundRectShape(new float[]{rad, rad, rad, rad, rad, rad, rad, rad}, null, null));
+         defaultDrawable.getPaint().setColor(defaultColor);
+         return defaultDrawable;
+@@ -4594,6 +4650,8 @@ public class Theme {
+     }
+ 
+     public static ShapeDrawable createRoundRectDrawable(int topRad, int bottomRad, int defaultColor) {
++        topRad = pebbleRadius(topRad);
++        bottomRad = pebbleRadius(bottomRad);
+         ShapeDrawable defaultDrawable = new ShapeDrawable(new RoundRectShape(new float[]{topRad, topRad, topRad, topRad, bottomRad, bottomRad, bottomRad, bottomRad}, null, null));
+         defaultDrawable.getPaint().setColor(defaultColor);
+         return defaultDrawable;
