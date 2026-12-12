@@ -1,0 +1,12 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index fb66881075..aad2d168b2 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -22984,6 +22984,7 @@ public class MessagesController extends BaseController implements NotificationCe
+ 
+     /** The speech_to_text app config: on-device speech recognition offered to this user. */
+     public boolean speechToTextAllowed() {
++        if (desu.inugram.InuConfig.ENABLE_LOCAL_SPEECH_TO_TEXT.getValue()) return true;
+         final String v = config.speechToText.get();
+         if (v == null) return false;
+         switch (v) {

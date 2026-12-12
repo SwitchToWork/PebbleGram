@@ -1,0 +1,56 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+index aacd2e9c3d..01683bbb8d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessageObject.java
+@@ -7882,6 +7882,7 @@ public class MessageObject {
+                 }
+                 addUrlsByPattern(isOutOwner(), linkDescription, false, hashtagsType, 0, false);
+             }
++            desu.inugram.helpers.chat.CurrencyLens.apply(this, linkDescription, false);
+         }
+     }
+ 
+@@ -8301,6 +8302,14 @@ public class MessageObject {
+     }
+ 
+     public boolean addEntitiesToText(CharSequence text, boolean photoViewer, boolean useManualParse) {
++        final boolean inu_hasLinks = inu_addEntitiesToText(text, photoViewer, useManualParse);
++        if (photoViewer || text == null || isRestrictedMessage || getMedia(messageOwner) instanceof TLRPC.TL_messageMediaUnsupported) {
++            return inu_hasLinks;
++        }
++        return desu.inugram.helpers.chat.CurrencyLens.apply(this, text, inu_hasLinks);
++    }
++
++    private boolean inu_addEntitiesToText(CharSequence text, boolean photoViewer, boolean useManualParse) {
+         if (text == null) {
+             return false;
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index a03f4cc8b8..e3a6e64324 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -39424,6 +39424,15 @@ public class ChatActivity extends BaseFragment implements
+     }
+ 
+     private void didPressMessageUrl(CharacterStyle url, boolean longPress, MessageObject messageObject, ChatMessageCell cell) {
++        if (url != null && getParentActivity() != null && desu.inugram.helpers.chat.CurrencyLens.isPrice(url)) {
++            if (cell != null) cell.resetPressedLink(-1);
++            if (longPress && cell != null && InuConfig.CURRENCY_LENS.getValue()) {
++                createMenu(cell, false, false, cell.getLastTouchX(), cell.getLastTouchY(), false);
++            } else if (!longPress) {
++                desu.inugram.helpers.chat.CurrencyLens.press(this, url, cell);
++            }
++            return;
++        }
+         if (url == null || getParentActivity() == null) {
+             return;
+         }
+@@ -43637,7 +43646,7 @@ public class ChatActivity extends BaseFragment implements
+ 
+         @Override
+         public void didPressUrl(ChatMessageCell cell, final CharacterStyle url, boolean longPress) {
+-            if (!longPress && messageMetricsView != null) messageMetricsView.feedLink(cell.getMessageObject(), feedUrl(url));
++            if (!longPress && messageMetricsView != null && !desu.inugram.helpers.chat.CurrencyLens.isPrice(url)) messageMetricsView.feedLink(cell.getMessageObject(), feedUrl(url));
+             didPressMessageUrl(url, longPress, cell.getMessageObject(), cell);
+         }
+ 
