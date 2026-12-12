@@ -100,7 +100,30 @@ jobs:
           INU_BUILD: ${{ steps.info.outputs.ver-code }}
           INU_BUILD_TYPE: release
           ABI_FILTERS: arm64-v8a
-        run: ./gradlew --no-daemon :TMessagesProj_App:assembleRelease
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :TMessagesProj_App:assembleRelease 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+
+      # so a red run says why in the job page itself, instead of 5000 lines of compile noise
+      - name: Show failed build logs
+        if: failure()
+        run: |
+          LOG="$GITHUB_WORKSPACE/build.log"
+          if [ ! -f "$LOG" ]; then echo "no build.log — the failure was before the build step"; exit 0; fi
+          echo "::group::Compile errors"
+          grep -aE '^(e: |error:|[A-Za-z0-9_.]+:[0-9]+: error:|\* What went wrong|Execution failed|> Task .*FAILED|FAILURE:)' "$LOG" | tail -60 || true
+          echo "::endgroup::"
+
+      - name: Upload failed build logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PebbleGram-build-logs
+          path: |
+            build.log
+            ${{ env.WORKTREE }}/TMessagesProj/build/reports/**
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Sign APK
         id: sign
