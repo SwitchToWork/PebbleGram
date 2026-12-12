@@ -1505,7 +1505,8 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val SHOW_MEDIA_SIZE = BoolItem("show_media_size", false)
 
     @JvmField
-    val BUBBLE_TAILS = BoolItem("bubble_tails", true)
+    // Pebble: a bubble is a slab with one corner on all four sides, not a balloon with a tail
+    val BUBBLE_TAILS = BoolItem("bubble_tails", false)
 
     @JvmField
     val INTERACTIVE_CHAT_PREVIEW = BoolItem("disable_chat_preview_expand", true)

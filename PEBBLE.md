@@ -174,6 +174,19 @@ Because the application id changed, this installs as a **separate app** from ent
 5. The APK is zipaligned and signed — with your `KEYSTORE_BASE64` secret if present, otherwise with a throwaway key generated in the run, which is enough to install it.
 6. Uploaded as the `PebbleGram-apk` artifact.
 
+## Messages
+
+A Pebble message is a slab: one corner on all four sides, filled with the card colour when it comes in and the accent wash when it goes out, with no tail and no shadow. Colour was already handled by the theme files — `chat_in*` is card, `chat_out*` is soft — so this is the geometry.
+
+| Change | Where |
+| --- | --- |
+| bubble radius **17 → 18dp** (Pebble's tile) | `patches/appearance/pebble-messages.patch` — `SharedConfig.bubbleRadius` default and its preference fallback |
+| bubble tails **on → off** | `src/fork/InuConfig.kt`, `BUBBLE_TAILS` default |
+| 15sp body | `pebble-theme.patch` — `SharedConfig.fontSize` |
+| bubble fill, text, time and view colours | the three `.attheme` files |
+
+With tails off, Telegram takes the branch that sets the tail corner to the same radius as the other three, so a bubble reads as one slab rather than a balloon. Both settings stay user-facing: Settings → entinyGram → message design can still put the tails back or change the radius, which is why they are defaults rather than constants.
+
 ## Verification
 
 The patch was built against the real sources, not from memory: `Theme.java` and `SharedConfig.java` were fetched from `TelegramMessenger/Telegram-Android@4a0740dc` (the revision in `upstream-commit`), the seven existing patches that touch `Theme.java` and the six that touch `SharedConfig.java` were applied in `patches.toml` order, and `pebble-theme.patch` was then generated and re-applied with `git apply --check` — clean. `pebble-buttons.patch` was built the same way, on top of `pebble-theme.patch`, and also applies clean.

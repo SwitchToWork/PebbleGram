@@ -3779,3 +3779,8 @@ message = "Pebble design language: sage light/dark/black themes as the default, 
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-13T11:30:00+05:30"
 message = "Pebble buttons: every small-cornered selector becomes a pill"
+
+[patches."appearance/pebble-messages.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-13T13:00:00+05:30"
+message = "Pebble messages: bubbles are 18dp tiles with one corner on all four sides"
