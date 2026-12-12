@@ -25,17 +25,17 @@ import org.telegram.tgnet.TLRPC
 
 object ArchiveMediaHelper {
     private const val TAG = "ArchiveMediaHelper"
-    private const val FOLDER = "entinyGram/Saved Attachments"
+    private const val FOLDER = "PebbleGram/Saved Attachments"
 
     private val downloads: File
         get() = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
 
-    private fun privateRoot() = File(ApplicationLoader.applicationContext.filesDir, "entinyGram/media")
+    private fun privateRoot() = File(ApplicationLoader.applicationContext.filesDir, "PebbleGram/media")
 
     internal fun archiveRoots(): List<File> = listOf(File(downloads, FOLDER), privateRoot())
 
     internal fun hasSavedArchive(context: android.content.Context): Boolean =
-        File(downloads, FOLDER).exists() || File(context.filesDir, "entinyGram/media").exists()
+        File(downloads, FOLDER).exists() || File(context.filesDir, "PebbleGram/media").exists()
 
     private val savedDirs = HashMap<Long, File>()
 
@@ -127,7 +127,7 @@ object ArchiveMediaHelper {
     }
 
     private fun dropOldMirror(owner: Owner) {
-        val index = File(ApplicationLoader.applicationContext.filesDir, "entinyGram/mirror_index.tsv")
+        val index = File(ApplicationLoader.applicationContext.filesDir, "PebbleGram/mirror_index.tsv")
         if (!index.exists()) return
         for (dir in setOf("entinyGram", InuConfig.DOWNLOAD_DIRECTORY.value)) {
             if (!owner.isCurrent()) return

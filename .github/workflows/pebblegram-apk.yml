@@ -1,0 +1,149 @@
+name: PebbleGram APK
+
+# Builds an installable PebbleGram APK on every push to PebbleGram, and on demand.
+# No secrets are required: the APK is signed with a throwaway key generated in the
+# run, and a placeholder google-services.json is written when none is configured.
+# Add GOOGLE_SERVICES_JSON (and, if you want a stable signing key, KEYSTORE_BASE64 /
+# KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD) under Settings -> Secrets to use
+# your own.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [PebbleGram]
+    paths-ignore:
+      - '**/*.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pebblegram-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WORKTREE: worktree-pluginless
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk/2[0-6].* \
+                      /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          df -h /
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry and entiny tool
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tools/entiny/target
+          key: entiny-${{ runner.os }}-${{ hashFiles('tools/entiny/Cargo.lock') }}
+          restore-keys: entiny-${{ runner.os }}-
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            platforms;android-35
+            build-tools;35.0.0
+            cmake;3.31.6
+            ndk;27.2.12479018
+
+      - name: Set up worktree
+        run: cargo entiny setup --ci --pluginless
+
+      - name: Write google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            payload="$GOOGLE_SERVICES_JSON"
+          else
+            echo "::warning::GOOGLE_SERVICES_JSON is not set — writing a placeholder so the build can run; push notifications will not work."
+            payload='{"project_info":{"project_number":"000000000000","project_id":"pebblegram","storage_bucket":"pebblegram.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"app.pebblegram"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}'
+          fi
+          printf '%s' "$payload" > "$WORKTREE/TMessagesProj/google-services.json"
+          printf '%s' "$payload" > "$WORKTREE/TMessagesProj_App/google-services.json"
+
+      - name: Compute build info
+        id: info
+        env:
+          INU_DAY_STATE: ${{ vars.INU_DAY_STATE || '' }}
+          INU_TRACK_STATE: ${{ vars.INU_TRACK_STATE || '' }}
+        run: cargo entiny release-version
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        working-directory: ${{ env.WORKTREE }}
+        env:
+          COMMIT_ID: ${{ github.sha }}
+          INU_BUILD: ${{ steps.info.outputs.ver-code }}
+          INU_BUILD_TYPE: release
+          ABI_FILTERS: arm64-v8a
+        run: ./gradlew --no-daemon :TMessagesProj_App:assembleRelease
+
+      - name: Sign APK
+        id: sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          UNSIGNED="$WORKTREE/TMessagesProj_App/build/outputs/apk/release/app.apk"
+          [ -f "$UNSIGNED" ] || { echo "::error::no APK at $UNSIGNED"; ls -R "$WORKTREE/TMessagesProj_App/build/outputs" || true; exit 1; }
+
+          KS="$RUNNER_TEMP/pebblegram.keystore"
+          PASS="${KEYSTORE_PASSWORD:-pebblegram}"
+          ALIAS="${KEY_ALIAS:-pebblegram}"
+          KPASS="${KEY_PASSWORD:-$PASS}"
+
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KS"
+          else
+            echo "::warning::no KEYSTORE_BASE64 secret — signing with a throwaway key"
+            keytool -genkeypair -v -keystore "$KS" -alias "$ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$KPASS" \
+              -dname "CN=PebbleGram, OU=PebbleGram, O=PebbleGram, L=, S=, C=IN" >/dev/null 2>&1
+          fi
+
+          OUT="PebbleGram-${GITHUB_SHA::7}-arm64.apk"
+          "$BT/zipalign" -p -f 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$ALIAS" \
+            --ks-pass "pass:$PASS" --key-pass "pass:$KPASS" \
+            --out "$OUT" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --print-certs "$OUT" | head -5
+          rm -f "$KS" "$RUNNER_TEMP/aligned.apk"
+          echo "apk=$OUT" >> "$GITHUB_OUTPUT"
+          ls -lh "$OUT"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PebbleGram-apk
+          path: ${{ steps.sign.outputs.apk }}
+          if-no-files-found: error
+          retention-days: 30

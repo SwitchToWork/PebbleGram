@@ -207,7 +207,7 @@ index 41ce86e179..0590267b19 100644
              AccountManager am = AccountManager.get(ApplicationLoader.applicationContext);
              try {
 -                Account[] accounts = am.getAccountsByType("org.telegram.messenger");
-+                Account[] accounts = am.getAccountsByType("ua.entaytion.entinygram");
++                Account[] accounts = am.getAccountsByType("app.pebblegram");
                  for (int a = 0; a < accounts.length; a++) {
                      Account acc = accounts[a];
                      boolean found = false;
@@ -216,7 +216,7 @@ index 41ce86e179..0590267b19 100644
                  if (systemAccount == null) {
                      try {
 -                        systemAccount = new Account("" + getUserConfig().getClientUserId(), "org.telegram.messenger");
-+                        systemAccount = new Account("" + getUserConfig().getClientUserId(), "ua.entaytion.entinygram");
++                        systemAccount = new Account("" + getUserConfig().getClientUserId(), "app.pebblegram");
                          am.addAccountExplicitly(systemAccount, "", null);
                      } catch (Exception ignore) {
  
@@ -225,7 +225,7 @@ index 41ce86e179..0590267b19 100644
              systemAccount = null;
              AccountManager am = AccountManager.get(ApplicationLoader.applicationContext);
 -            Account[] accounts = am.getAccountsByType("org.telegram.messenger");
-+            Account[] accounts = am.getAccountsByType("ua.entaytion.entinygram");
++            Account[] accounts = am.getAccountsByType("app.pebblegram");
              for (int a = 0; a < accounts.length; a++) {
                  Account acc = accounts[a];
                  boolean found = false;
@@ -234,7 +234,7 @@ index 41ce86e179..0590267b19 100644
                      AccountManager am = AccountManager.get(ApplicationLoader.applicationContext);
                      try {
 -                        Account[] accounts = am.getAccountsByType("org.telegram.messenger");
-+                        Account[] accounts = am.getAccountsByType("ua.entaytion.entinygram");
++                        Account[] accounts = am.getAccountsByType("app.pebblegram");
                          systemAccount = null;
                          for (int a = 0; a < accounts.length; a++) {
                              Account acc = accounts[a];
@@ -243,7 +243,7 @@ index 41ce86e179..0590267b19 100644
                      }
                      try {
 -                        systemAccount = new Account("" + getUserConfig().getClientUserId(), "org.telegram.messenger");
-+                        systemAccount = new Account("" + getUserConfig().getClientUserId(), "ua.entaytion.entinygram");
++                        systemAccount = new Account("" + getUserConfig().getClientUserId(), "app.pebblegram");
                          am.addAccountExplicitly(systemAccount, "", null);
                      } catch (Exception ignore) {
  
@@ -540,7 +540,7 @@ index 9f8f0977bb..4c78828909 100644
              loadTexture(v -> {
                  Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 -                paint.setColor(ThemeColors.TELEGRAM_COLOR); // It's logo color, it should not be colored by the theme
-+                paint.setColor(0xFFF20C3C); // entinyGram brand color, it should not be colored by the theme
++                paint.setColor(0xFF4C6B2F); // PebbleGram brand color, it should not be colored by the theme
                  int size = dp(ICON_HEIGHT_DP);
                  Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
                  Canvas c = new Canvas(bm);
@@ -746,8 +746,8 @@ index 9054784adf..a7d8ec659d 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">entinyGram</string>
-+    <string name="AppNameBeta">entinyGram Beta</string>
++    <string name="AppName">PebbleGram</string>
++    <string name="AppNameBeta">PebbleGram Beta</string>
      <string name="LanguageName">Deutsch</string>
      <string name="English">Englisch</string>
      <string name="LanguageNameInEnglish">German</string>
@@ -760,8 +760,8 @@ index 4779808ea7..fb7b4e3c5a 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">entinyGram</string>
-+    <string name="AppNameBeta">entinyGram Beta</string>
++    <string name="AppName">PebbleGram</string>
++    <string name="AppNameBeta">PebbleGram Beta</string>
      <string name="LanguageName">Español</string>
      <string name="English">Inglés</string>
      <string name="LanguageNameInEnglish">Spanish</string>
@@ -770,7 +770,7 @@ index 4779808ea7..fb7b4e3c5a 100644
      <string name="PermissionDrawAboveOtherAppsGroupCallTitle">Superposición del videochat</string>
      <!--Intro view-->
 -    <string name="Page1Title">Telegram</string>
-+    <string name="Page1Title">entinyGram</string>
++    <string name="Page1Title">PebbleGram</string>
      <string name="Page2Title">Rápido</string>
      <string name="Page3Title">Gratuito</string>
      <string name="Page4Title">Seguro</string>
@@ -783,8 +783,8 @@ index 3e7688d9df..5887cfd2dd 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">entinyGram</string>
-+    <string name="AppNameBeta">entinyGram Beta</string>
++    <string name="AppName">PebbleGram</string>
++    <string name="AppNameBeta">PebbleGram Beta</string>
      <string name="LanguageName">Italiano</string>
      <string name="English">Inglese</string>
      <string name="LanguageNameInEnglish">Italian</string>
@@ -796,7 +796,7 @@ index f3df87e855..9270b7b568 100644
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
 -    <string name="AppName">Telegram</string>
-+    <string name="AppName">entinyGram</string>
++    <string name="AppName">PebbleGram</string>
      <string name="AppNameBeta">Telegram-bèta</string>
      <string name="LanguageName">Nederlands</string>
      <string name="English">Engels</string>
@@ -809,8 +809,8 @@ index 03d0ba337b..6fa003fc77 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">entinyGram</string>
-+    <string name="AppNameBeta">entinyGram Beta</string>
++    <string name="AppName">PebbleGram</string>
++    <string name="AppNameBeta">PebbleGram Beta</string>
      <string name="LanguageName">Português (Brasil)</string>
      <string name="English">Inglês</string>
      <string name="LanguageNameInEnglish">Portuguese (Brazil)</string>
@@ -819,7 +819,7 @@ index 03d0ba337b..6fa003fc77 100644
      <string name="PermissionDrawAboveOtherAppsGroupCallTitle">Chat de vídeo flutuante</string>
      <!--Intro view-->
 -    <string name="Page1Title">Telegram</string>
-+    <string name="Page1Title">entinyGram</string>
++    <string name="Page1Title">PebbleGram</string>
      <string name="Page2Title">Rápido</string>
      <string name="Page3Title">Gratuito</string>
      <string name="Page4Title">Seguro</string>
@@ -832,8 +832,8 @@ index 24c5629206..44192ee4a6 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">entinyGram</string>
-+    <string name="AppNameBeta">entinyGram Beta</string>
++    <string name="AppName">PebbleGram</string>
++    <string name="AppNameBeta">PebbleGram Beta</string>
      <string name="LanguageName">Русский</string>
      <string name="English">Английский</string>
      <string name="LanguageNameInEnglish">Russian</string>
@@ -842,7 +842,7 @@ index 24c5629206..44192ee4a6 100644
      <string name="LoginOrSingInWithGoogle">или</string>
      <!--Intro view-->
 -    <string name="Page1Title">Telegram</string>
-+    <string name="Page1Title">entinyGram</string>
++    <string name="Page1Title">PebbleGram</string>
      <string name="Page2Title">Быстрый</string>
      <string name="Page3Title">Бесплатный</string>
      <string name="Page4Title">Безопасный</string>
@@ -855,8 +855,8 @@ index d46834430e..47675428cd 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">entinyGram</string>
-+    <string name="AppNameBeta">entinyGram Beta</string>
++    <string name="AppName">PebbleGram</string>
++    <string name="AppNameBeta">PebbleGram Beta</string>
      <string name="LanguageName">Українська</string>
      <string name="English">Англійська</string>
      <string name="LanguageNameInEnglish">Ukrainian</string>
@@ -865,7 +865,7 @@ index d46834430e..47675428cd 100644
      <string name="LoginOrSingInWithGoogle">або</string>
      <!--Intro view-->
 -    <string name="Page1Title">Telegram</string>
-+    <string name="Page1Title">entinyGram</string>
++    <string name="Page1Title">PebbleGram</string>
      <string name="Page2Title">Швидкий</string>
      <string name="Page3Title">Безплатний</string>
      <string name="Page4Title">Захищений</string>
@@ -891,8 +891,8 @@ index da8c1b75a2..c13787ef5b 100644
  <resources>
 -    <string name="AppName">Telegram</string>
 -    <string name="AppNameBeta">Telegram Beta</string>
-+    <string name="AppName">entinyGram</string>
-+    <string name="AppNameBeta">entinyGram Beta</string>
++    <string name="AppName">PebbleGram</string>
++    <string name="AppNameBeta">PebbleGram Beta</string>
      <string name="LanguageName">English</string>
      <string name="English">English</string>
      <string name="LanguageNameInEnglish">English</string>
@@ -902,8 +902,8 @@ index da8c1b75a2..c13787ef5b 100644
      <string name="SetProfilePhoto">Set Profile Photo</string>
 -    <string name="AppUpdate">Update Telegram</string>
 -    <string name="AppUpdateBeta">Update Telegram Beta</string>
-+    <string name="AppUpdate">Update entinyGram</string>
-+    <string name="AppUpdateBeta">Update entinyGram Beta</string>
++    <string name="AppUpdate">Update PebbleGram</string>
++    <string name="AppUpdateBeta">Update PebbleGram Beta</string>
      <string name="AppUpdateVersionAndSize">Version %1$s • %2$s</string>
      <string name="AppBetaUpdateVersion">Version %1$s (%2$s)</string>
      <string name="AppUpdateDownloading">Downloading %1$d%%...</string>
@@ -912,7 +912,7 @@ index da8c1b75a2..c13787ef5b 100644
      <string name="ViewMessage">Open Message</string>
      <!--Intro view-->
 -    <string name="Page1Title">Telegram</string>
-+    <string name="Page1Title">entinyGram</string>
++    <string name="Page1Title">PebbleGram</string>
      <string name="Page2Title">Fast</string>
      <string name="Page3Title">Free</string>
      <string name="Page4Title">Secure</string>
@@ -925,7 +925,7 @@ index 4dc99f2711..c27a01b454 100644
  
  <account-authenticator xmlns:android="http://schemas.android.com/apk/res/android"
 -    android:accountType="org.telegram.messenger"
-+    android:accountType="ua.entaytion.entinygram"
++    android:accountType="app.pebblegram"
      android:icon="@drawable/ic_launcher_dr"
      android:smallIcon="@drawable/ic_launcher_dr"
      android:label="@string/AppName"
@@ -938,7 +938,7 @@ index 9e9962e687..70f05d41bf 100644
      android:contentAuthority="com.android.contacts"
 -    android:accountType="org.telegram.messenger"/>
 \ No newline at end of file
-+    android:accountType="ua.entaytion.entinygram"/>
++    android:accountType="app.pebblegram"/>
 \ No newline at end of file
 diff --git a/TMessagesProj_App/build.gradle b/TMessagesProj_App/build.gradle
 index cfa4335b96..d88f58aa8d 100644
@@ -949,7 +949,7 @@ index cfa4335b96..d88f58aa8d 100644
      buildToolsVersion '36.0.0'
  
 -    defaultConfig.applicationId = "desu.inugram"
-+    defaultConfig.applicationId = "ua.entaytion.entinygram"
++    defaultConfig.applicationId = "app.pebblegram"
  
  
      packaging {

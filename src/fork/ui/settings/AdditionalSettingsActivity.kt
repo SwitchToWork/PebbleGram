@@ -46,7 +46,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
                 BUTTON_CHANNEL_LINK,
                 R.drawable.entiny_telegram,
                 LocaleController.getString(R.string.InuAboutChannel),
-                "@entinyGram"
+                "@PebbleGram"
             )
         )
         items.add(
@@ -54,7 +54,7 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
                 BUTTON_GITHUB,
                 R.drawable.entiny_github,
                 LocaleController.getString(R.string.InuAboutGitHub),
-                "entinyGram/android"
+                "SwitchToWork/PebbleGram"
             )
         )
         items.add(mkTwoLineEntry(BUTTON_DONATE, R.drawable.entiny_support, LocaleController.getString(R.string.InuDonateRow), LocaleController.getString(R.string.InuDonateRowInfo), chevron = true))

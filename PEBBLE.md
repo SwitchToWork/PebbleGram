@@ -145,6 +145,35 @@ Why the chosen tab is a wash and not a solid fill: Pebble fills a chosen segment
 
 Still stock: the action bar (it inherits Pebble's colours and radii but not the flat-slab grouping), tab label weight, and the iOS-style navigation variants that ship as their own patches.
 
+## Rebrand and build
+
+The app is branded **PebbleGram** end to end:
+
+| Where | Change |
+| --- | --- |
+| `patches/build/branding.patch` | every added string, `AppName` in all locales, intro title, launcher icon labels; application id and account type `ua.entaytion.entinygram` → **`app.pebblegram`**; brand colour `#F20C3C` → Pebble accent **`#4C6B2F`** |
+| `src/res/values/strings_inu.xml` | 28 user-facing strings (about, backup, crash, market, notifications) |
+| `src/fork/helpers/chat/export/ExportHtml.kt` | the HTML export footer |
+| `src/fork/helpers/push/UnifiedPushHelper.kt` | the UnifiedPush instance name |
+| `src/fork/helpers/archive/ArchiveMediaHelper.kt` | saved-attachment folders `entinyGram/…` → `PebbleGram/…` |
+| `src/fork/helpers/update/*` | changelog and release endpoints point at `SwitchToWork/PebbleGram` |
+| `src/fork/ui/settings/AdditionalSettingsActivity.kt`, `Md3PlayerLyrics.kt` | the channel handle, the repo link, the HTTP user agent |
+
+Deliberately left alone: `UpdateHelper.USERNAME = "entinyGramCI"` (the Telegram beta channel — repoint it when you have one), the plugin market URLs (`entinyGram/plugins`), and the legacy `entinyGram` migration paths in `ArchiveMediaHelper`, which exist so an old install can still find its files.
+
+Because the application id changed, this installs as a **separate app** from entinyGram — it will not update an existing entinyGram install, and it starts with empty settings.
+
+### The workflow
+
+`.github/workflows/pebblegram-apk.yml` builds an installable APK on every push to `PebbleGram` and on demand, with no secrets required:
+
+1. JDK 21, Rust, Android SDK with NDK 27.2 and CMake 3.31.
+2. `cargo entiny setup --ci --pluginless` materialises the client source.
+3. `google-services.json` comes from the `GOOGLE_SERVICES_JSON` secret, or a placeholder is written with a warning (builds fine, push notifications will not work).
+4. `./gradlew :TMessagesProj_App:assembleRelease` for arm64-v8a.
+5. The APK is zipaligned and signed — with your `KEYSTORE_BASE64` secret if present, otherwise with a throwaway key generated in the run, which is enough to install it.
+6. Uploaded as the `PebbleGram-apk` artifact.
+
 ## Verification
 
 The patch was built against the real sources, not from memory: `Theme.java` and `SharedConfig.java` were fetched from `TelegramMessenger/Telegram-Android@4a0740dc` (the revision in `upstream-commit`), the seven existing patches that touch `Theme.java` and the six that touch `SharedConfig.java` were applied in `patches.toml` order, and `pebble-theme.patch` was then generated and re-applied with `git apply --check` — clean. `pebble-buttons.patch` was built the same way, on top of `pebble-theme.patch`, and also applies clean.
