@@ -81,9 +81,40 @@ Colour, radius and body size are the parts of Pebble that reach every screen thr
 - The chat list and the top bar are Telegram's, so they inherit Pebble's colours and radii but not the flat-slab grouping.
 - Chat bubbles get Pebble's corner scale but not the artwork-derived palette; the sage values are used everywhere instead of being read out of the chat wallpaper.
 - Pebble's pill-shaped segmented controls and stat rows have no Telegram equivalent to hang off.
+- Button *labels and padding* are still Telegram's; only the shape, fill and icons are Pebble's.
+
+
+## Buttons
+
+`patches/appearance/pebble-buttons.patch` restyles every button-shaped drawable in one place. Telegram builds its buttons, chips and fields through `Theme.createSimpleSelectorRoundRectDrawable(...)`, and all of those overloads funnel into one private method — so the patch snaps the radius there:
+
+| Incoming radius | Pebble result |
+| --- | --- |
+| 0 | unchanged (square corners, used for joined bubble edges) |
+| under 14dp — dialog buttons, chips, text fields, action rows | **24dp, a pill** |
+| 14dp and above | 18 / 22 / 28 by `pebbleRadius` |
+
+Colour is left to the caller, which is what makes this safe: a primary button still asks for the accent, a destructive one for `danger`, a quiet one for the soft wash. The palette supplies those values through the theme, so buttons come out in Pebble's accent without any call site being rewritten. Pressed and mask states are untouched.
+
+What this does not do is rebuild a button's internals — Telegram's buttons are `TextView`s with a background drawable, not a component with padding, height and label rules of their own. Pebble's `PebblePrimaryButton` (48dp tall, 28dp radius, `onAccent` label, 15sp) is the shape those call sites approximate, not a class this branch introduces.
+
+## Icons
+
+`src/res/assets/icon_packs/pebble.icons` is a complete entinyGram icon pack — the same format as the bundled `solar.icons` — built from PebbleTube's `PebblifyIcons` set (Material Symbols Rounded, fill weight, 960-unit viewBox).
+
+| | |
+| --- | --- |
+| Slots in Telegram's swappable set | 421 |
+| Slots mapped | **411** |
+| Glyphs used | the Material Symbols subset embedded in `PebblifyIcons.kt` |
+| File | `assets/icon_packs/pebble.icons`, 178 KB, `metadata.json` + one SVG per slot |
+
+Each SVG is the glyph's path data with the set's `translate(0, 960)` group preserved, so shapes sit on the same optical grid as in PebbleTube. Pack id `pebble`, name `Pebble`; it shows up in Settings → entinyGram → icon packs alongside Solar and can be switched on and off without a rebuild.
+
+The 10 slots left stock are the ones with no counterpart in the glyph set: the QR pair, the fingerprint, and the emoji category glyphs for pets, food and travel. Telegram falls back to its own drawable for a slot the pack does not define, so a missing entry costs nothing but the icon stays stock.
 
 ## Verification
 
-The patch was built against the real sources, not from memory: `Theme.java` and `SharedConfig.java` were fetched from `TelegramMessenger/Telegram-Android@4a0740dc` (the revision in `upstream-commit`), the seven existing patches that touch `Theme.java` and the six that touch `SharedConfig.java` were applied in `patches.toml` order, and `pebble-theme.patch` was then generated and re-applied with `git apply --check` — clean.
+The patch was built against the real sources, not from memory: `Theme.java` and `SharedConfig.java` were fetched from `TelegramMessenger/Telegram-Android@4a0740dc` (the revision in `upstream-commit`), the seven existing patches that touch `Theme.java` and the six that touch `SharedConfig.java` were applied in `patches.toml` order, and `pebble-theme.patch` was then generated and re-applied with `git apply --check` — clean. `pebble-buttons.patch` was built the same way, on top of `pebble-theme.patch`, and also applies clean.
 
 What that proves: the patch applies to the patch stack without conflicts. What it does not prove: that the app compiles and that the result looks right on a device. Neither could be run here — no Android SDK, no device. Build it before trusting it.

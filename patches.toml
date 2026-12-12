@@ -3774,3 +3774,8 @@ message = "Hide selected forum topics locally and let users restore them."
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-13T10:00:00+05:30"
 message = "Pebble design language: sage light/dark/black themes as the default, 28/22/18 radii, 15sp body"
+
+[patches."appearance/pebble-buttons.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-13T11:30:00+05:30"
+message = "Pebble buttons: every small-cornered selector becomes a pill"
