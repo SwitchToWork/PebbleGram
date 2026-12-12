@@ -52,8 +52,8 @@ object PebbleNavigation {
         Theme.multAlpha(color, INDICATOR_ALPHA * factor)
 
     @JvmStatic
-    fun barRadiusPx(): Int = dp(BAR_RADIUS)
+    fun barRadiusPx(): Int = dp(BAR_RADIUS.toFloat())
 
     @JvmStatic
-    fun panelRadiusPx(): Int = dp(PANEL_RADIUS)
+    fun panelRadiusPx(): Int = dp(PANEL_RADIUS.toFloat())
 }
