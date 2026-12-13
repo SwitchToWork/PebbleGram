@@ -8,7 +8,11 @@ import org.telegram.messenger.utils.ViewOutlineProviderImpl
 import org.telegram.ui.ActionBar.Theme
 
 object M3FabHelper {
-    private const val RADIUS_DP = 14f
+    // Pebble: a floating button is a tile, not a pill and not a circle — 18dp,
+    // the same radius as a card's inner surface. Ported from NagramXF's
+    // "square floating button", stated in Pebble's numbers instead of its own.
+    // literal so it stays a compile-time constant; matches PebbleNavigation.TILE_RADIUS
+    private const val RADIUS_DP = 18f
 
     @JvmStatic
     fun outlineProvider(): ViewOutlineProvider =
