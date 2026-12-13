@@ -1,0 +1,18 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index b7a9887..e9812c0 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -5729,6 +5729,13 @@ public class Theme {
+         if (previousTheme == null && save && !switchingNightTheme) {
+             MessagesController.getInstance(themeInfo.account).saveTheme(themeInfo, themeInfo.getAccent(false), nightTheme, false);
+         }
++        // Pebble: the chat follows the Material You palette, and the bundled face is
++        // dropped into the font library once so Settings -> fonts can pick it.
++        try {
++            desu.inugram.helpers.theme.PebbleThemeEngine.applyMessages();
++            desu.inugram.helpers.font.PebbleFonts.ensureInstalled();
++        } catch (Throwable ignore) {
++        }
+     }
+ 
+     private static void applyThemeInBackground(ThemeInfo themeInfo, boolean save, boolean removeWallpaperOverride, final boolean nightTheme, Runnable onDone) {

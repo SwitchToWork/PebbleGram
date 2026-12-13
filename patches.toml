@@ -3784,3 +3784,8 @@ message = "Pebble buttons: every small-cornered selector becomes a pill"
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-13T13:00:00+05:30"
 message = "Pebble messages: bubbles are 18dp tiles with one corner on all four sides"
+
+[patches."appearance/pebble-material-you.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-13T14:00:00+05:30"
+message = "Pebble Material You: bubbles take the wallpaper palette on every theme switch, bundled face lands in the font library"

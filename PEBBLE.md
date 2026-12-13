@@ -208,8 +208,8 @@ All three read their palette *from the device* rather than shipping one: Minus P
 | done | the engine itself, Material You first, sage fallback |
 | done | floating navigation bar: `BOTTOM_TABS_V2` on by default, `BOTTOM_TABS_LIFT` 8dp, 28dp slab radius |
 | done | icon pack, 411 of 421 slots |
-| **pending** | Material You bubbles actually painted from `messages()` — needs a call site in the theme reload path, which is Java |
-| **pending** | font: `onegit_sans.ttf` ships in both Pebblify and PebbleTube; bundling it needs the `Typeface` hook in `FontHelper` |
+| done | Material You bubbles: `patches/appearance/pebble-material-you.patch` calls `PebbleThemeEngine.applyMessages()` at the end of every theme switch |
+| done | font: `onegit_sans.ttf` (Google Sans Flex) bundled as an asset and installed into the font library on first launch, so it is pickable in Settings → fonts |
 | **pending** | About and Developer pages — both are Telegram's Java activities, so they need patches, not fork code |
 
 ## Verification
