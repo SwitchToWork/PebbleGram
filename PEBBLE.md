@@ -106,13 +106,13 @@ What this does not do is rebuild a button's internals — Telegram's buttons are
 | | |
 | --- | --- |
 | Slots in Telegram's swappable set | 421 |
-| Slots mapped | **411** |
+| Slots mapped | **421 — the complete swappable set** |
 | Glyphs used | the Material Symbols subset embedded in `PebblifyIcons.kt` |
 | File | `assets/icon_packs/pebble.icons`, 178 KB, `metadata.json` + one SVG per slot |
 
 Each SVG is the glyph's path data with the set's `translate(0, 960)` group preserved, so shapes sit on the same optical grid as in PebbleTube. Pack id `pebble`, name `Pebble`; it shows up in Settings → entinyGram → icon packs alongside Solar and can be switched on and off without a rebuild.
 
-The 10 slots left stock are the ones with no counterpart in the glyph set: the QR pair, the fingerprint, and the emoji category glyphs for pets, food and travel. Telegram falls back to its own drawable for a slot the pack does not define, so a missing entry costs nothing but the icon stays stock.
+All 421 slots are now filled, including the last ten that had been left stock: the call camera and headset, the love filter, the masks badge, the price row, the intro row and the four auto-delete timers. Each maps to the closest Pebblify glyph — Camera, Headphones, Heart, Hidden, CurrencyRupee, Info and AutoDelete.
 
 ## Navigation
 
@@ -252,7 +252,7 @@ The pack now draws on both families. Material Symbols carries the bulk; BitChord
 | `msg_markread` | Check | BitChord |
 | `msg_download` | Download | BitChord |
 | `media_like_active` | HeartFilled | BitChord |
-| the other 407 | Material Symbols Rounded | PebblifyIcons |
+| the other 417 | Material Symbols Rounded | PebblifyIcons |
 
 Pebblify's second set, `ui/icons/BitChordIcons.kt` (92 icons, thick-stroke and round-capped), is **built procedurally** — loops over `listOf(6f, 12f, 18f)`, helper functions like `repeatLoop` and `heart` — rather than as path strings. There is no static path data to lift, so converting it to SVG would mean running the Kotlin. Four were transcribed by hand instead: `MusicNote`, `Check`, `Download` and `HeartFilled`.
 
