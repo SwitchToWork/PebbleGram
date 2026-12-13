@@ -1,5 +1,5 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-index e9812c0..67a756e 100644
+index e9812c0..853af59 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 @@ -4551,6 +4551,7 @@ public class Theme {
@@ -26,11 +26,21 @@ index e9812c0..67a756e 100644
          GradientDrawable gd = new GradientDrawable(
                  GradientDrawable.Orientation.RIGHT_LEFT,
                  new int[]{ topColor, bottomColor }
-@@ -4923,6 +4926,7 @@ public class Theme {
+@@ -4923,6 +4926,8 @@ public class Theme {
      }
  
      public static Drawable createInsetRoundRectDrawable(int color, float radius, int insetL, int insetT, int insetR, int insetB) {
-+        radius = pebbleRadius((int) radius);
++        // the anonymous Drawable below closes over this, so it has to stay effectively final
++        final float pebbleRad = pebbleRadius((int) radius);
          maskPaint.setColor(0xffffffff);
          Drawable maskDrawable = new Drawable() {
              private final RectF rectF = new RectF();
+@@ -4934,7 +4939,7 @@ public class Theme {
+                 rectF.top += insetT;
+                 rectF.right -= insetR;
+                 rectF.bottom -= insetB;
+-                canvas.drawRoundRect(rectF, radius, radius, maskPaint);
++                canvas.drawRoundRect(rectF, pebbleRad, pebbleRad, maskPaint);
+             }
+ 
+             @Override
