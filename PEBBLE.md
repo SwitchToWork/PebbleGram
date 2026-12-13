@@ -212,6 +212,26 @@ All three read their palette *from the device* rather than shipping one: Minus P
 | done | font: `onegit_sans.ttf` (Google Sans Flex) bundled as an asset and installed into the font library on first launch, so it is pickable in Settings → fonts |
 | **pending** | About and Developer pages — both are Telegram's Java activities, so they need patches, not fork code |
 
+## Every surface, one scale
+
+Rounding is not applied screen by screen — it is applied at the factories, so anything the app draws through them lands on Pebble's three radii (28 card, 22 panel, 18 tile) without a call site being touched.
+
+| Factory in `Theme.java` | What it draws | Radius |
+| --- | --- | --- |
+| `createRoundRectDrawable(int, int)` | bubbles, media, panels | `pebbleRadius` → 18 / 22 / 28 |
+| `createRoundRectDrawable(int, int, int)` | top-and-bottom rounded cells | `pebbleRadius` on both |
+| `createRoundRectDrawableWithIcon(int, int)` | icon pucks, small badges | `pebbleRadius` |
+| `createRoundRectDrawableShadowed(int, int)` | raised surfaces | `pebbleRadius` |
+| `createRoundRectGradientDrawable(int, …)` | gradient fills | `pebbleRadius` |
+| `createInsetRoundRectDrawable(int, float, …)` | floating buttons, chips, pills | `pebbleRadius` |
+| `createSimpleSelectorRoundRectDrawable(…)` | every button, field and chip | under 14dp → **24dp pill** |
+
+`pebbleRadius` leaves anything under 12dp alone, so dots, counters and circular badges stay circular instead of turning into squashed tiles.
+
+### Charts
+
+Charts wear Pebble through the same route as everything else: their cards, headers and popups are drawn with the factories above, so they get the card radius and the Pebble palette (including Material You). What is **not** changed is the bar geometry — Telegram builds chart bars as polygon paths (`moveTo`/`lineTo` in `StackLinearChartView`, `LinearBarChartView`), not as rects, so rounding the bar caps means rewriting the path builders. That is a real change with real risk of a mangled chart, and it needs a compile to check, so it is left out rather than guessed at.
+
 ## Verification
 
 The patch was built against the real sources, not from memory: `Theme.java` and `SharedConfig.java` were fetched from `TelegramMessenger/Telegram-Android@4a0740dc` (the revision in `upstream-commit`), the seven existing patches that touch `Theme.java` and the six that touch `SharedConfig.java` were applied in `patches.toml` order, and `pebble-theme.patch` was then generated and re-applied with `git apply --check` — clean. `pebble-buttons.patch` was built the same way, on top of `pebble-theme.patch`, and also applies clean.

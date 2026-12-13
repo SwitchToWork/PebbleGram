@@ -1,0 +1,36 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index e9812c0..67a756e 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -4551,6 +4551,7 @@ public class Theme {
+     }
+ 
+     public static Drawable createRoundRectDrawableWithIcon(int rad, int iconRes) {
++        rad = pebbleRadius(rad);
+         ShapeDrawable defaultDrawable = new ShapeDrawable(new RoundRectShape(new float[]{rad, rad, rad, rad, rad, rad, rad, rad}, null, null));
+         defaultDrawable.getPaint().setColor(0xffffffff);
+         Drawable drawable = ApplicationLoader.applicationContext.getResources().getDrawable(iconRes).mutate();
+@@ -4627,6 +4628,7 @@ public class Theme {
+         return defaultDrawable;
+     }
+     public static InsetDrawable createRoundRectDrawableShadowed(int rad, int defaultColor) {
++        rad = pebbleRadius(rad);
+         ShapeDrawable defaultDrawable = new ShapeDrawable(new RoundRectShape(new float[]{rad, rad, rad, rad, rad, rad, rad, rad}, null, null));
+         defaultDrawable.getPaint().setColor(defaultColor);
+         defaultDrawable.getPaint().setShadowLayer(dpf2(2), 0, dpf2(0.33f), multAlpha(0x11000000, Color.alpha(defaultColor) / 255.0f));
+@@ -4634,6 +4636,7 @@ public class Theme {
+     }
+ 
+     public static GradientDrawable createRoundRectGradientDrawable(int rad, int topColor, int bottomColor) {
++        rad = pebbleRadius(rad);
+         GradientDrawable gd = new GradientDrawable(
+                 GradientDrawable.Orientation.RIGHT_LEFT,
+                 new int[]{ topColor, bottomColor }
+@@ -4923,6 +4926,7 @@ public class Theme {
+     }
+ 
+     public static Drawable createInsetRoundRectDrawable(int color, float radius, int insetL, int insetT, int insetR, int insetB) {
++        radius = pebbleRadius((int) radius);
+         maskPaint.setColor(0xffffffff);
+         Drawable maskDrawable = new Drawable() {
+             private final RectF rectF = new RectF();
