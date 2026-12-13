@@ -240,6 +240,14 @@ Two corners were left square before, and are closed now.
 
 Charts wear Pebble through the same route as everything else: their cards, headers and popups are drawn with the factories above, so they get the card radius and the Pebble palette (including Material You). What is **not** changed is the bar geometry — Telegram builds chart bars as polygon paths (`moveTo`/`lineTo` in `StackLinearChartView`, `LinearBarChartView`), not as rects, so rounding the bar caps means rewriting the path builders. That is a real change with real risk of a mangled chart, and it needs a compile to check, so it is left out rather than guessed at.
 
+### Icon provenance
+
+The pack's glyphs are Pebblify's. That was checked rather than assumed: all **1,112** glyphs in `sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/pebble/PebblifyIcons.kt` are byte-identical in path data to PebbleTube's copy of the same file. PebbleTube adds three that Pebblify does not have — `KeyboardArrowDown`, `KeyboardArrowUp`, `PersonAdd` — and the pack uses those as fallbacks so no slot goes without an icon.
+
+Pebblify's second set, `ui/icons/BitChordIcons.kt` (92 icons, thick-stroke and round-capped), is **built procedurally** — loops over `listOf(6f, 12f, 18f)`, helper functions like `repeatLoop` and `heart` — rather than as path strings. There is no static path data to lift, so converting it to SVG would mean running the Kotlin. One icon was transcribed by hand instead: `MusicNote`, which now fills `msg_filled_data_music`.
+
+The 61 vector drawables in Pebblify's `res/` are app-specific marks; none of them match the ten slots that are still stock (the QR pair, the fingerprint, the emoji category glyphs and the auto-delete timers).
+
 ## Verification
 
 The patch was built against the real sources, not from memory: `Theme.java` and `SharedConfig.java` were fetched from `TelegramMessenger/Telegram-Android@4a0740dc` (the revision in `upstream-commit`), the seven existing patches that touch `Theme.java` and the six that touch `SharedConfig.java` were applied in `patches.toml` order, and `pebble-theme.patch` was then generated and re-applied with `git apply --check` — clean. `pebble-buttons.patch` was built the same way, on top of `pebble-theme.patch`, and also applies clean.
