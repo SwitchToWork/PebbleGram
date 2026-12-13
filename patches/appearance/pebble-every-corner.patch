@@ -1,0 +1,97 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index e9812c0..259b0fb 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -4620,6 +4620,24 @@ public class Theme {
+         return dp(28);
+     }
+ 
++    /**
++     * The same scale in dp, for the call sites that pass dp and let the factory
++     * multiply — the rad selectors hand their numbers to both a ripple mask and
++     * a fill, so both have to be snapped before either is built or they disagree.
++     */
++    public static int pebbleRadiusDp(int radDp) {
++        if (radDp < 12) {
++            return radDp;
++        }
++        if (radDp < 20) {
++            return 18;
++        }
++        if (radDp < 25) {
++            return 22;
++        }
++        return 28;
++    }
++
+     public static ShapeDrawable createRoundRectDrawable(int rad, int defaultColor) {
+         rad = pebbleRadius(rad);
+         ShapeDrawable defaultDrawable = new ShapeDrawable(new RoundRectShape(new float[]{rad, rad, rad, rad, rad, rad, rad, rad}, null, null));
+@@ -5356,6 +5374,8 @@ public class Theme {
+     }
+ 
+     public static Drawable createRadSelectorDrawable(int color, int topRad, int bottomRad) {
++        topRad = pebbleRadiusDp(topRad);
++        bottomRad = pebbleRadiusDp(bottomRad);
+         maskPaint.setColor(0xffffffff);
+         Drawable maskDrawable = new RippleRadMaskDrawable(topRad, bottomRad);
+         ColorStateList colorStateList = new ColorStateList(
+@@ -5366,6 +5386,8 @@ public class Theme {
+     }
+ 
+     public static Drawable createRadSelectorDrawable(int color, int rippleColor, int topRad, int bottomRad) {
++        topRad = pebbleRadiusDp(topRad);
++        bottomRad = pebbleRadiusDp(bottomRad);
+         maskPaint.setColor(0xffffffff);
+         Drawable maskDrawable = new RippleRadMaskDrawable(topRad, bottomRad);
+         ColorStateList colorStateList = new ColorStateList(
+@@ -5376,6 +5398,10 @@ public class Theme {
+     }
+ 
+     public static Drawable createRadSelectorDrawable(int color, int topLeftRad, int topRightRad, int bottomRightRad, int bottomLeftRad) {
++        topLeftRad = pebbleRadiusDp(topLeftRad);
++        topRightRad = pebbleRadiusDp(topRightRad);
++        bottomRightRad = pebbleRadiusDp(bottomRightRad);
++        bottomLeftRad = pebbleRadiusDp(bottomLeftRad);
+         maskPaint.setColor(0xffffffff);
+         Drawable maskDrawable = new RippleRadMaskDrawable(topLeftRad, topRightRad, bottomRightRad, bottomLeftRad);
+         ColorStateList colorStateList = new ColorStateList(
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Charts/DoubleLinearChartView.java b/TMessagesProj/src/main/java/org/telegram/ui/Charts/DoubleLinearChartView.java
+index d72be8f..9faf0b5 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Charts/DoubleLinearChartView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Charts/DoubleLinearChartView.java
+@@ -106,11 +106,10 @@ public class DoubleLinearChartView extends BaseChartView<DoubleLinearChartData,
+                     }
+                 }
+ 
+-                if (endXIndex - startXIndex > 100) {
+-                    line.paint.setStrokeCap(Paint.Cap.SQUARE);
+-                } else {
+-                    line.paint.setStrokeCap(Paint.Cap.ROUND);
+-                }
++                // Pebble: round caps at every density, not only under 100 bars
++
++
++                line.paint.setStrokeCap(Paint.Cap.ROUND);
+                 line.paint.setAlpha((int) (255 * line.alpha * transitionAlpha));
+                 if (!USE_LINES) canvas.drawPath(line.chartPath, line.paint);
+                 else canvas.drawLines(line.linesPath, 0, j, line.paint);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Charts/LinearBarChartView.java b/TMessagesProj/src/main/java/org/telegram/ui/Charts/LinearBarChartView.java
+index 3c31ad2..6e812b8 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Charts/LinearBarChartView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Charts/LinearBarChartView.java
+@@ -112,11 +112,9 @@ public class LinearBarChartView extends BaseChartView<ChartData, LineViewData> {
+                     transitionAlpha = transitionParams.progress;
+                 }
+                 line.paint.setAlpha((int) (255 * line.alpha * transitionAlpha));
+-                if (endXIndex - startXIndex > 100) {
+-                    line.paint.setStrokeCap(Paint.Cap.SQUARE);
+-                } else {
+-                    line.paint.setStrokeCap(Paint.Cap.ROUND);
+-                }
++                // Pebble: round caps at every density, not only under 100 bars
++
++                line.paint.setStrokeCap(Paint.Cap.ROUND);
+                 if (!USE_LINES) canvas.drawPath(line.chartPath, line.paint);
+                 else canvas.drawLines(line.linesPath, 0, j, line.paint);
+ 

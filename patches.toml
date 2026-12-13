@@ -3794,3 +3794,8 @@ message = "Pebble Material You: bubbles take the wallpaper palette on every them
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-13T16:00:00+05:30"
 message = "Pebble: every remaining round-rect factory snaps to the 28/22/18 scale"
+
+[patches."appearance/pebble-every-corner.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-13T18:00:00+05:30"
+message = "Pebble: rounded ripple masks on every row, round chart caps at every density"

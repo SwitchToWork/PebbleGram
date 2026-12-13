@@ -228,6 +228,14 @@ Rounding is not applied screen by screen — it is applied at the factories, so 
 
 `pebbleRadius` leaves anything under 12dp alone, so dots, counters and circular badges stay circular instead of turning into squashed tiles.
 
+### Ripple masks and chart caps
+
+Two corners were left square before, and are closed now.
+
+**Ripple masks.** `createRadSelectorDrawable` hands its radii to two things — a `RippleRadMaskDrawable` for the mask and a `createRoundRectDrawable` for the fill — and the mask multiplies by `dp` internally, so the numbers are dp. All three overloads now snap them through `pebbleRadiusDp` *before* either is built, so mask and fill can never disagree.
+
+**Chart caps.** Telegram's bar charts are one stroked path, not rects, and the cap flips to `SQUARE` above 100 bars so dense data doesn't turn to mush. Pebble rounds at every density: `LinearBarChartView` and `DoubleLinearChartView` now always use `Cap.ROUND`. Bars were never square rects — they were round-capped strokes already, which is why there was no path builder to rewrite.
+
 ### Charts
 
 Charts wear Pebble through the same route as everything else: their cards, headers and popups are drawn with the factories above, so they get the card radius and the Pebble palette (including Material You). What is **not** changed is the bar geometry — Telegram builds chart bars as polygon paths (`moveTo`/`lineTo` in `StackLinearChartView`, `LinearBarChartView`), not as rects, so rounding the bar caps means rewriting the path builders. That is a real change with real risk of a mangled chart, and it needs a compile to check, so it is left out rather than guessed at.
