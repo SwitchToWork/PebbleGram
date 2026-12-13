@@ -105,14 +105,14 @@ What this does not do is rebuild a button's internals — Telegram's buttons are
 
 | | |
 | --- | --- |
-| Slots in Telegram's swappable set | 421 |
-| Slots mapped | **421 — the complete swappable set** |
+| Slots in the pack's registry | 576 |
+| Slots mapped | **576 — every slot the bundled Solar pack defines, plus 43 aliases** |
 | Glyphs used | the Material Symbols subset embedded in `PebblifyIcons.kt` |
 | File | `assets/icon_packs/pebble.icons`, 178 KB, `metadata.json` + one SVG per slot |
 
 Each SVG is the glyph's path data with the set's `translate(0, 960)` group preserved, so shapes sit on the same optical grid as in PebbleTube. Pack id `pebble`, name `Pebble`; it shows up in Settings → entinyGram → icon packs alongside Solar and can be switched on and off without a rebuild.
 
-All 421 slots are now filled, including the last ten that had been left stock: the call camera and headset, the love filter, the masks badge, the price row, the intro row and the four auto-delete timers. Each maps to the closest Pebblify glyph — Camera, Headphones, Heart, Hidden, CurrencyRupee, Info and AutoDelete.
+All 576 slots are filled. The first 421 came from the pack's own filename list; the other 155 were found by comparing `metadata.json` against the bundled Solar pack, which defines 533 keys — a count the filenames do not reveal, because several slots ship sized variants (`bot_location_solar_24x25.333.svg`) that collapse to one key. Every one of Solar's 533 is covered, plus 43 aliases this pack adds.
 
 ## Navigation
 
