@@ -544,10 +544,12 @@ object InuConfig {
     val BOTTOM_TABS_COMPACT_MODE = BoolItem("bottom_tabs_hide_compact_mode", false)
 
     @JvmField
-    val BOTTOM_TABS_V2 = BoolItem("bottom_tabs_v2", false)
+    // Pebble: the tab bar is a floating pill slab, not a strip welded to the bottom edge
+    val BOTTOM_TABS_V2 = BoolItem("bottom_tabs_v2", true)
 
     @JvmField
-    val BOTTOM_TABS_LIFT = IntItem("bottom_tabs_lift", 0)
+    // how far the slab floats above the edge; 8dp reads as a card, 0 as a strip
+    val BOTTOM_TABS_LIFT = IntItem("bottom_tabs_lift", 8)
 
     val START_TAB = IntItem("start_tab", 0)
 

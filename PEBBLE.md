@@ -187,6 +187,31 @@ A Pebble message is a slab: one corner on all four sides, filled with the card c
 
 With tails off, Telegram takes the branch that sets the tail corner to the same radius as the other three, so a bubble reads as one slab rather than a balloon. Both settings stay user-facing: Settings → entinyGram → message design can still put the tails back or change the radius, which is why they are defaults rather than constants.
 
+## The reference set
+
+Three apps, one language. What each contributes:
+
+| App | What it is | What PebbleGram takes from it |
+| --- | --- | --- |
+| [Pebblify](https://github.com/SwitchToWork/Pebblify) | the canonical Pebble app — `PEBBLE.md`, `PebblePalette.kt`, `PebbleType.kt`, `FloatingTabBar` | the roles, the sage numbers, the three radii, the floating bar, the tab wash |
+| [PebbleTube](https://github.com/SwitchToWork/PebbleTube) | the same language on a phone — `ui/pebble/*`, `PebblifyIcons.kt` | the icon set (Material Symbols Rounded, fill weight), `pebbleShapes()` |
+| [MinusPlus](https://github.com/SwitchToWork/MinusPlus) | the same language in Compose — `ui/theme/{Theme,Type,Shape,Color}.kt` | the Material You path: `dynamicLightColorScheme` / `dynamicDarkColorScheme` with a hand-drawn scheme as the fallback |
+
+All three read their palette *from the device* rather than shipping one: Minus Plus asks Compose for the dynamic scheme, Pebblify and PebbleTube read it out of the artwork. That is why PebbleGram's engine is Material You first and sage second, not the other way round.
+
+## Colour engine
+
+`src/fork/helpers/theme/PebbleThemeEngine.kt` resolves one Pebble role at a time — page, card, panel, ink, muted, hair, accent, soft, on-accent — from the system palette (`MonetHelper.getColor("n1_900")` and friends), and falls back to the sage constants when the device has no Material You or the theme is not Monet. `messages(dark)` returns the four colours a bubble needs.
+
+| Status | What |
+| --- | --- |
+| done | the engine itself, Material You first, sage fallback |
+| done | floating navigation bar: `BOTTOM_TABS_V2` on by default, `BOTTOM_TABS_LIFT` 8dp, 28dp slab radius |
+| done | icon pack, 411 of 421 slots |
+| **pending** | Material You bubbles actually painted from `messages()` — needs a call site in the theme reload path, which is Java |
+| **pending** | font: `onegit_sans.ttf` ships in both Pebblify and PebbleTube; bundling it needs the `Typeface` hook in `FontHelper` |
+| **pending** | About and Developer pages — both are Telegram's Java activities, so they need patches, not fork code |
+
 ## Verification
 
 The patch was built against the real sources, not from memory: `Theme.java` and `SharedConfig.java` were fetched from `TelegramMessenger/Telegram-Android@4a0740dc` (the revision in `upstream-commit`), the seven existing patches that touch `Theme.java` and the six that touch `SharedConfig.java` were applied in `patches.toml` order, and `pebble-theme.patch` was then generated and re-applied with `git apply --check` — clean. `pebble-buttons.patch` was built the same way, on top of `pebble-theme.patch`, and also applies clean.
