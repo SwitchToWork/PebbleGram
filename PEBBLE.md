@@ -105,14 +105,14 @@ What this does not do is rebuild a button's internals — Telegram's buttons are
 
 | | |
 | --- | --- |
-| Slots in the pack's registry | 576 |
-| Slots mapped | **576 — every slot the bundled Solar pack defines, plus 43 aliases** |
+| Icons in the pack | 764 |
+| Coverage | **every Solar slot, every Telegram icon the fork references, and the fork's own 130 settings icons** |
 | Glyphs used | the Material Symbols subset embedded in `PebblifyIcons.kt` |
 | File | `assets/icon_packs/pebble.icons`, 178 KB, `metadata.json` + one SVG per slot |
 
 Each SVG is the glyph's path data with the set's `translate(0, 960)` group preserved, so shapes sit on the same optical grid as in PebbleTube. Pack id `pebble`, name `Pebble`; it shows up in Settings → entinyGram → icon packs alongside Solar and can be switched on and off without a rebuild.
 
-All 576 slots are filled. The first 421 came from the pack's own filename list; the other 155 were found by comparing `metadata.json` against the bundled Solar pack, which defines 533 keys — a count the filenames do not reveal, because several slots ship sized variants (`bot_location_solar_24x25.333.svg`) that collapse to one key. Every one of Solar's 533 is covered, plus 43 aliases this pack adds.
+All 764 are filled: the 533 keys Solar defines, the 43 aliases this pack adds, the 186 Telegram drawables the fork code references by name, and entinyGram's own `entiny_*` settings icons — which the pack can swap like any other drawable, because lookup is by resource name. The first 421 came from the pack's own filename list; the other 155 were found by comparing `metadata.json` against the bundled Solar pack, which defines 533 keys — a count the filenames do not reveal, because several slots ship sized variants (`bot_location_solar_24x25.333.svg`) that collapse to one key. Every one of Solar's 533 is covered, plus 43 aliases this pack adds.
 
 ## Navigation
 
