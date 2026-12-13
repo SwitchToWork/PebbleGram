@@ -68,15 +68,16 @@ object MainTabsHelper {
     @JvmStatic
     fun createTabScrimBackground(anchor: View, color: Int): Drawable {
         val radius = if (isMaterial) M3MainTabsHelper.SCRIM_RADIUS else TAB_SCRIM_RADIUS
+        // Pebble: a slab has no shadow. Depth comes from the tinted page, not from elevation.
         val bg = Theme.createRoundRectDrawable(dp(radius.toFloat()), color)
-        bg.paint.setShadowLayer(dp(6f).toFloat(), 0f, dp(1f).toFloat(), Theme.multAlpha(0xFF000000.toInt(), 0.15f))
         M3MainTabsHelper.sizeScrimBackground(bg, anchor)
         return bg
     }
 
     @JvmStatic
     val bottomLiftDp: Int
-        get() = if (isCompact && !isMaterial) InuConfig.BOTTOM_TABS_LIFT.value else 0
+        // Pebble: the bar floats on every layout, not only when it is compact
+        get() = if (isV2 || (isCompact && !isMaterial)) InuConfig.BOTTOM_TABS_LIFT.value else 0
 
     @JvmStatic
     val bottomLiftPx: Int

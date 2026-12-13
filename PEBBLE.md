@@ -174,6 +174,15 @@ Because the application id changed, this installs as a **separate app** from ent
 5. The APK is zipaligned and signed — with your `KEYSTORE_BASE64` secret if present, otherwise with a throwaway key generated in the run, which is enough to install it.
 6. Uploaded as the `PebbleGram-apk` artifact.
 
+### Everywhere, not just the main screen
+
+Two things stopped the bar being a Pebble slab on every layout:
+
+| Was | Now |
+| --- | --- |
+| `bottomLiftDp` returned 0 unless the bar was compact, so the floating pill bar sat welded to the bottom edge | the lift applies to the V2 pill bar as well, so the slab floats wherever it is drawn |
+| `createTabScrimBackground` painted a 6dp drop shadow under the bar | no shadow. Pebble has no elevation — depth comes from the tinted page |
+
 ## Messages
 
 A Pebble message is a slab: one corner on all four sides, filled with the card colour when it comes in and the accent wash when it goes out, with no tail and no shadow. Colour was already handled by the theme files — `chat_in*` is card, `chat_out*` is soft — so this is the geometry.
