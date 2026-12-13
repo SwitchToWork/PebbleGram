@@ -257,7 +257,7 @@ The pack is one family throughout: **Material Symbols Rounded, fill weight**, al
 
 Pebblify's second set, `ui/icons/BitChordIcons.kt` (92 icons, thick-stroke and round-capped), is **built procedurally** — loops over `listOf(6f, 12f, 18f)`, helper functions like `repeatLoop` and `heart` — rather than as path strings. There is no static path data to lift, so converting it to SVG would mean running the Kotlin. It is not used in the pack: mixing its 2.2px strokes with Material's fill weight made four slots look borrowed from another set.
 
-The 61 vector drawables in Pebblify's `res/` are app-specific marks; none of them match the ten slots that are still stock (the QR pair, the fingerprint, the emoji category glyphs and the auto-delete timers).
+The 61 vector drawables in Pebblify's `res/` are app-specific marks — the player, the shelves, the transport row. None of them correspond to a Telegram icon slot, so none are in the pack.
 
 ## Verification
 
