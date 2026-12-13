@@ -244,7 +244,17 @@ Charts wear Pebble through the same route as everything else: their cards, heade
 
 The pack's glyphs are Pebblify's. That was checked rather than assumed: all **1,112** glyphs in `sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/pebble/PebblifyIcons.kt` are byte-identical in path data to PebbleTube's copy of the same file. PebbleTube adds three that Pebblify does not have — `KeyboardArrowDown`, `KeyboardArrowUp`, `PersonAdd` — and the pack uses those as fallbacks so no slot goes without an icon.
 
-Pebblify's second set, `ui/icons/BitChordIcons.kt` (92 icons, thick-stroke and round-capped), is **built procedurally** — loops over `listOf(6f, 12f, 18f)`, helper functions like `repeatLoop` and `heart` — rather than as path strings. There is no static path data to lift, so converting it to SVG would mean running the Kotlin. One icon was transcribed by hand instead: `MusicNote`, which now fills `msg_filled_data_music`.
+The pack now draws on both families. Material Symbols carries the bulk; BitChord — Pebblify's own hand-drawn set — carries the four slots where it has a glyph that fits better than Material's:
+
+| Slot | Glyph | Family |
+| --- | --- | --- |
+| `msg_filled_data_music` | MusicNote | BitChord |
+| `msg_markread` | Check | BitChord |
+| `msg_download` | Download | BitChord |
+| `media_like_active` | HeartFilled | BitChord |
+| the other 407 | Material Symbols Rounded | PebblifyIcons |
+
+Pebblify's second set, `ui/icons/BitChordIcons.kt` (92 icons, thick-stroke and round-capped), is **built procedurally** — loops over `listOf(6f, 12f, 18f)`, helper functions like `repeatLoop` and `heart` — rather than as path strings. There is no static path data to lift, so converting it to SVG would mean running the Kotlin. Four were transcribed by hand instead: `MusicNote`, `Check`, `Download` and `HeartFilled`.
 
 The 61 vector drawables in Pebblify's `res/` are app-specific marks; none of them match the ten slots that are still stock (the QR pair, the fingerprint, the emoji category glyphs and the auto-delete timers).
 
