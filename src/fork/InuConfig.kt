@@ -1602,10 +1602,12 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val SPRING_ANIMATIONS = BoolItem("spring_animations", false)
 
     @JvmField
-    val ICON_PACKS = StringItem("icon_packs", "")
+    // PebbleGram ships its icon pack enabled. An empty default here is why the
+    // app kept drawing Telegram's own icons while a pack sat in assets.
+    val ICON_PACKS = StringItem("icon_packs", "pebble")
 
     @JvmField
-    val ICON_PACKS_ORDER = StringItem("icon_packs_order", "")
+    val ICON_PACKS_ORDER = StringItem("icon_packs_order", "pebble")
 
     @JvmField
     val CENTER_TITLE_CHATS = BoolItem("center_title_chats", false)
