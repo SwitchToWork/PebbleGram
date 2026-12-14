@@ -37,7 +37,7 @@ Each row is a feature NagramXF ships that has no counterpart in the fork sources
 | --- | --- | --- |
 | **AyuGram Moments** — stories kept after they expire, with an archive browser | `NekoAyuMomentsSettingsActivity`, `strings_neko` moments block | Largest of the set: a local store, an archive UI and a story-loading hook. Touches `StoriesController` and `DialogStoriesCell`. Weeks, not hours |
 | **Emoji set installer** — download and apply custom emoji fonts | `NekoEmojiSettingsActivity`, `DownloadEmojiSet`, `ApplyEmojiSet` | Needs hosting, integrity checks and a font-application path that survives Telegram updates. entinyGram has `LocalCustomEmojiHelper`, which is a different thing (local packs, not an installer) |
-| **Separate headers** — different colours for the chat header and the main header | `strings_naxf.xml` `SeparateHeaders` | Purely visual, but it is a `Theme.java` + `ChatActivity` change: two header keys that have to be read in a dozen places |
+| ~~**Separate headers**~~ | `strings_naxf.xml` `SeparateHeaders` | **done** — `Theme.pebbleChatHeaderColor()` returns the card colour, and both `ChatActivity` header paint sites use it, so the chat header differs from the main screen's action bar |
 | ~~**Square floating button**~~ | `strings_naxf.xml` `SquareFloatingButton` | **done** — the FAB background is built in `M3FabHelper.kt`, a fork source, so it is now an 18dp Pebble tile instead of a 14dp round rect. No patch needed |
 | **System AI service** — hand a prompt to the OS assistant instead of an API key | `UseSystemAiService`, `UseSystemAiServiceDesc` | Depends on platform AI services that vary by OEM. PebbleGram already has its own AI providers, so the value is low |
 

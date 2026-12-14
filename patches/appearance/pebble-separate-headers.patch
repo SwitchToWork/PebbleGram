@@ -1,0 +1,42 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index 90a954c..3d29894 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -4608,6 +4608,15 @@ public class Theme {
+      * the nearest of the three; anything already smaller than 12 (dots, badges,
+      * counters) is left exactly as drawn so circles stay circles.
+      */
++    /**
++     * NagramXF's separate headers, stated in Pebble's roles: the chat header is
++     * a card sitting on the tinted page, so it takes the card colour while the
++     * main screen's action bar keeps the page colour.
++     */
++    public static int pebbleChatHeaderColor() {
++        return getColor(key_windowBackgroundWhite);
++    }
++
+     public static int pebbleRadius(int rad) {
+         if (rad < dp(12)) {
+             return rad;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index fae996a..e6652b1 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -3835,7 +3835,7 @@ public class ChatActivity extends BaseFragment implements
+         if (isInsideContainer) {
+             actionBar.setVisibility(View.GONE);
+         }
+-        actionBarBackgroundPaint.setColor(getThemedColor(Theme.key_actionBarDefault));
++        actionBarBackgroundPaint.setColor(Theme.pebbleChatHeaderColor());
+         sharedResources = new ChatMessageSharedResources(context);
+ 
+         //ArrayList<ChatMessageCell> chatMessagesCache = chatMessageCellsCache.get(currentAccount);
+@@ -50283,7 +50283,7 @@ public class ChatActivity extends BaseFragment implements
+             super.onThemeColorsChanged();
+             invalidateGlassSources();
+             if (actionBarBackgroundPaint != null) {
+-                actionBarBackgroundPaint.setColor(getThemedColor(Theme.key_actionBarDefault));
++                actionBarBackgroundPaint.setColor(Theme.pebbleChatHeaderColor());
+             }
+             if (progressBar != null) {
+                 progressBar.setProgressColor(getThemedColor(isCompactMode() ? Theme.key_chat_compact_progress : Theme.key_chat_serviceText));
