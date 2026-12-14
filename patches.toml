@@ -3809,3 +3809,8 @@ message = "Pebble: bubble corners land on the tile radius, only an explicit 0 st
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-14T12:00:00+05:30"
 message = "Replace Telegram's bundled icons in source: 1,908 rasters deleted, 764 Material vectors added"
+
+[patches."appearance/pebble-tile-buttons.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-14T12:30:00+05:30"
+message = "Pebble: every round button becomes an 18dp tile"
