@@ -100,7 +100,23 @@ jobs:
           ABI_FILTERS: arm64-v8a
         run: |
           set -o pipefail
-          ./gradlew --no-daemon :TMessagesProj_App:assembleRelease 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+          # Maven Central rate-limits shared runners (429 Too Many Requests) and the
+          # whole build dies resolving kotlin-stdlib before a single source file is
+          # compiled. Retry those, and only those.
+          for attempt in 1 2 3; do
+            echo "== gradle attempt $attempt =="
+            if ./gradlew --no-daemon :TMessagesProj_App:assembleRelease 2>&1 | tee "$GITHUB_WORKSPACE/build.log"; then
+              exit 0
+            fi
+            if grep -qaE "status code 429|Could not GET .*maven|Could not resolve .*kotlin" "$GITHUB_WORKSPACE/build.log"; then
+              echo "::warning::dependency repository refused the request; retrying in 90s"
+              sleep 90
+            else
+              exit 1
+            fi
+          done
+          echo "::error::gradle failed on all three attempts"
+          exit 1
 
       # so a red run says why in the job page itself, instead of 5000 lines of compile noise
       - name: Show failed build logs
