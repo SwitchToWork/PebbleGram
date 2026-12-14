@@ -3799,3 +3799,8 @@ message = "Pebble: every remaining round-rect factory snaps to the 28/22/18 scal
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-13T18:00:00+05:30"
 message = "Pebble: rounded ripple masks on every row, round chart caps at every density"
+
+[patches."appearance/pebble-bubble-corners.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-14T11:00:00+05:30"
+message = "Pebble: bubble corners land on the tile radius, only an explicit 0 stays square"

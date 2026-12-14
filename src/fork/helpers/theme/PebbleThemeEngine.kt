@@ -104,30 +104,21 @@ object PebbleThemeEngine {
     )
 
     /**
-     * Paints the chat from the engine.
+     * Deliberately does nothing to the theme.
      *
-     * Called at the end of every theme switch, so a wallpaper change or a new
-     * theme lands on the bubbles too. `setColor` is a write, so this cannot
-     * recurse into [role] the way a read hook would.
+     * An earlier version set the bubble fills, the message text and the time
+     * from this engine. It read `Theme.isCurrentThemeDark()` at apply time, and
+     * when that came back false on a dark theme the body text was set to the
+     * light-theme ink — near-black on a near-black bubble. Messages rendered as
+     * empty bubbles.
+     *
+     * The .attheme files already carry the right colours for all three variants,
+     * including Material You when a Monet theme is active, so the engine has no
+     * business overwriting them. [messages] stays for callers that want the
+     * palette in code; nothing applies it to the live theme.
      */
     @JvmStatic
     fun applyMessages() {
-        val dark = try {
-            Theme.isCurrentThemeDark()
-        } catch (_: Throwable) {
-            false
-        }
-        val m = messages(dark)
-        Theme.setColor(Theme.key_chat_inBubble, m.inBubble, false)
-        Theme.setColor(Theme.key_chat_inBubbleSelected, m.inBubble, false)
-        Theme.setColor(Theme.key_chat_outBubble, m.outBubble, false)
-        Theme.setColor(Theme.key_chat_outBubbleSelected, m.outBubble, false)
-        Theme.setColor(Theme.key_chat_messageTextIn, m.inText, false)
-        Theme.setColor(Theme.key_chat_messageTextOut, m.outText, false)
-        Theme.setColor(Theme.key_chat_inTimeText, m.meta, false)
-        Theme.setColor(Theme.key_chat_outTimeText, m.meta, false)
-        Theme.setColor(Theme.key_chat_inTimeSelectedText, m.meta, false)
-        Theme.setColor(Theme.key_chat_outTimeSelectedText, m.meta, false)
     }
 
     data class MessageColors(

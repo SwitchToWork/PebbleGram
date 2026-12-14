@@ -1,0 +1,28 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+index 90a954c..d26c37c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
+@@ -4664,7 +4664,23 @@ public class Theme {
+         return gd;
+     }
+ 
++    /**
++     * Pebble corners for a bubble: any corner that is drawn at all lands on the
++     * tile radius, and only an explicit 0 stays square — that is the joined edge
++     * of a stacked message, which has to stay flush with the one above it.
++     */
++    public static int pebbleCorner(int rad) {
++        if (rad <= 0) {
++            return 0;
++        }
++        return rad < dp(18) ? dp(18) : pebbleRadius(rad);
++    }
++
+     public static ShapeDrawable createRoundRectDrawable(int topLeftRed, int topRightRad, int bottomRightRad, int bottomLeftRad, int defaultColor) {
++        topLeftRed = pebbleCorner(topLeftRed);
++        topRightRad = pebbleCorner(topRightRad);
++        bottomRightRad = pebbleCorner(bottomRightRad);
++        bottomLeftRad = pebbleCorner(bottomLeftRad);
+         ShapeDrawable defaultDrawable = new ShapeDrawable(new RoundRectShape(new float[]{topLeftRed, topLeftRed, topRightRad, topRightRad, bottomRightRad, bottomRightRad, bottomLeftRad, bottomLeftRad}, null, null));
+         defaultDrawable.getPaint().setColor(defaultColor);
+         return defaultDrawable;
