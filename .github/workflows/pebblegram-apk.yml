@@ -11,8 +11,6 @@ on:
   workflow_dispatch:
   push:
     branches: [PebbleGram]
-    paths-ignore:
-      - '**/*.md'
 
 permissions:
   contents: read
