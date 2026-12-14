@@ -3819,3 +3819,8 @@ message = "Pebble: every round button becomes an 18dp tile"
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-14T13:00:00+05:30"
 message = "NagramXF separate headers: the chat header is a card, the main header is the page"
+
+[patches."appearance/pebble-card-rows.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-14T15:00:00+05:30"
+message = "Pebble: every chat row is a card on the tinted page"

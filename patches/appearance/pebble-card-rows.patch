@@ -1,0 +1,31 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+index d651923..173664f 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+@@ -3867,6 +3867,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+ 
+     @SuppressLint("DrawAllocation")
+     @Override
++    private Paint pebbleCardPaint;
++    private RectF pebbleCardRect;
++
+     protected void onDraw(Canvas canvas) {
+         if (currentDialogId == 0 && customDialog == null) {
+             return;
+@@ -3877,6 +3880,16 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+ 
+         boolean needInvalidate = false;
+ 
++        // Pebble: a chat row is a card on the tinted page, not a full-bleed strip.
++        // Drawn before anything else so the avatar, name, message and badges sit on it.
++        if (pebbleCardPaint == null) {
++            pebbleCardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
++            pebbleCardRect = new RectF();
++        }
++        pebbleCardPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider));
++        pebbleCardRect.set(dp(8), dp(3), getMeasuredWidth() - dp(8), getMeasuredHeight() - dp(3));
++        canvas.drawRoundRect(pebbleCardRect, dp(18), dp(18), pebbleCardPaint);
++
+         if (drawArchive && (currentDialogFolderId != 0 || isTopic && forumTopic != null && forumTopic.id == 1) && archivedChatsDrawable != null && archivedChatsDrawable.outProgress == 0.0f && translationX == 0.0f) {
+             canvas.save();
+             canvas.translate(0, -translateY - rightFragmentOffset);
