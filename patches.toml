@@ -3804,3 +3804,8 @@ message = "Pebble: rounded ripple masks on every row, round chart caps at every 
 author = "MockUpToAlive mockuptoalive@gmail.com"
 date = "2026-12-14T11:00:00+05:30"
 message = "Pebble: bubble corners land on the tile radius, only an explicit 0 stays square"
+
+[patches."appearance/pebble-icon-source.patch"]
+author = "MockUpToAlive mockuptoalive@gmail.com"
+date = "2026-12-14T12:00:00+05:30"
+message = "Replace Telegram's bundled icons in source: 1,908 rasters deleted, 764 Material vectors added"
