@@ -59,6 +59,27 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
         )
         items.add(mkTwoLineEntry(BUTTON_DONATE, R.drawable.entiny_support, LocaleController.getString(R.string.InuDonateRow), LocaleController.getString(R.string.InuDonateRowInfo), chevron = true))
         items.add(UItem.asShadow(null))
+
+        items.add(UItem.asHeader(LocaleController.getString(R.string.InuDeveloper)))
+        items.add(
+            mkTwoLineEntry(
+                BUTTON_CREATOR,
+                R.drawable.entiny_user_badge,
+                LocaleController.getString(R.string.InuCreatorName),
+                LocaleController.getString(R.string.InuCreatorRole),
+                chevron = true,
+            )
+        )
+        items.add(
+            UItem.asButton(
+                BUTTON_PEBBLETUBE,
+                R.drawable.entiny_github,
+                LocaleController.getString(R.string.InuPebbleTube),
+                "SwitchToWork/PebbleTube"
+            )
+        )
+        items.add(UItem.asShadow(LocaleController.getString(R.string.InuCredits)))
+        items.add(UItem.asShadow(null))
         items.add(
             mkTwoLineCheckItem(
                 TOGGLE_HIDE_DEV_BADGES,
@@ -183,9 +204,13 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
             BUTTON_CHECK_UPDATES -> checkUpdates()
             BUTTON_DONATE -> presentFragment(DonateActivity())
 
-            BUTTON_CHANNEL_LINK -> Browser.openUrl(context ?: return, "https://t.me/entinyGram")
+            BUTTON_CHANNEL_LINK -> Browser.openUrl(context ?: return, "https://t.me/PebbleGram")
 
-            BUTTON_GITHUB -> Browser.openUrl(context ?: return, "https://github.com/entinyGram/android")
+            BUTTON_GITHUB -> Browser.openUrl(context ?: return, "https://github.com/SwitchToWork/PebbleGram")
+
+            BUTTON_CREATOR -> Browser.openUrl(context ?: return, "https://t.me/WorkFluentlySupport")
+
+            BUTTON_PEBBLETUBE -> Browser.openUrl(context ?: return, "https://github.com/SwitchToWork/PebbleTube")
 
         }
     }
@@ -254,6 +279,8 @@ class AdditionalSettingsActivity : SettingsPageActivity(), NotificationCenter.No
         private val BUTTON_DONATE = InuUtils.generateId()
         private val BUTTON_CHANNEL_LINK = InuUtils.generateId()
         private val BUTTON_GITHUB = InuUtils.generateId()
+        private val BUTTON_CREATOR = InuUtils.generateId()
+        private val BUTTON_PEBBLETUBE = InuUtils.generateId()
 
         @JvmField
         val PAGE = SearchRegistry.Page(

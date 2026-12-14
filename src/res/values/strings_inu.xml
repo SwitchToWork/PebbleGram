@@ -2541,4 +2541,9 @@
     <string name="InuHideForumTopicsLocally">Hide locally</string>
     <string name="InuShowAllHiddenForumTopics">Show all hidden topics</string>
     <string name="InuForumTopicNumber">Topic %1$d</string>
+    <string name="InuDeveloper">Developer</string>
+    <string name="InuCreatorName">BonkerUnkil (Bonki)</string>
+    <string name="InuCreatorRole">Age 20 · Prompt Engineering · Android Debugging · UI/UX Designer</string>
+    <string name="InuPebbleTube">PebbleTube</string>
+    <string name="InuCredits">Built on Telegram for Android, inugram and entinyGram. Pebble design language from Pebblify and PebbleTube. Icons: Material Symbols Rounded, fill weight.</string>
 </resources>
