@@ -410,11 +410,14 @@ internal class ChatBotCommands(
 
     /** Puts the mention of [userId] in place of the "@word" typed for it, and focuses the field. */
     private fun insertMention(userId: Long) {
-        val word = mentionQuery(composer.text.state.text, composer.text.state.selection.end) ?: return
-        val member = suggestions.value?.members?.firstOrNull { it.userId == userId } ?: return
-        if (member.username.isEmpty()) return
-        composer.text.replaceRange(word.start, word.end, "@${member.username} ")
-        onEffect(ChatEffect.FocusComposer)
+        val state = composer.text.state
+        val word = mentionQuery(state.text, state.selection.end)
+        val member = suggestions.value?.members?.firstOrNull { it.userId == userId }
+        val username = member?.username?.takeIf { it.isNotEmpty() }
+        if (word != null && username != null) {
+            composer.text.replaceRange(word.start, word.end, "@$username ")
+            onEffect(ChatEffect.FocusComposer)
+        }
     }
 
     private fun startBot() {
