@@ -12,6 +12,7 @@ import dev.bonki.bonkigram.core.navigation.DownloadsRoute
 import dev.bonki.bonkigram.core.navigation.DraftsRoute
 import dev.bonki.bonkigram.core.navigation.FocusRoute
 import dev.bonki.bonkigram.core.navigation.MentionsRoute
+import dev.bonki.bonkigram.core.navigation.NewChatRoute
 import dev.bonki.bonkigram.core.navigation.ProxiesRoute
 import dev.bonki.bonkigram.core.navigation.UnansweredRoute
 import dev.bonki.bonkigram.feature.chats.navigation.ChatListHeaderActions
@@ -55,6 +56,7 @@ internal fun rememberChatListHeaderActions(
             openDrafts = { navController.navigate(DraftsRoute) { launchSingleTop = true } },
             openUnanswered = { navController.navigate(UnansweredRoute) { launchSingleTop = true } },
             openDownloads = { navController.navigate(DownloadsRoute) { launchSingleTop = true } },
+            openNewChat = { navController.navigate(NewChatRoute) { launchSingleTop = true } },
             openProxies = { navController.navigate(ProxiesRoute) { launchSingleTop = true } },
             openFocus = { navController.navigate(FocusRoute) { launchSingleTop = true } },
             openBackup = { navController.navigate(BackupRoute(restore = it)) { launchSingleTop = true } },

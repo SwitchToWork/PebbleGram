@@ -112,10 +112,10 @@ class ChatListHeaderTest {
     }
 
     @Test
-    fun `search and the account are named buttons with 48 dp targets that do what the shell says`() {
+    fun `New chat and the account are named buttons with 48 dp targets that do what the shell says`() {
         show()
 
-        listOf(R.string.chat_list_search, R.string.chat_list_your_profile).forEach { label ->
+        listOf(R.string.new_chat, R.string.chat_list_your_profile).forEach { label ->
             val button = composeRule.onNodeWithContentDescription(string(label)).assertHasClickAction()
             val target =
                 with(composeRule.density) {
@@ -211,11 +211,11 @@ class ChatListHeaderTest {
         )
 
     @Test
-    fun `the account button is as big as the search button, with or without the account`() {
+    fun `the account button is as big as the New chat button, with or without the account`() {
         listOf(ChatListPreviewData.summary, ChatListPreviewData.summary.copy(account = null)).forEach { summary ->
             show(summary = summary)
 
-            listOf(R.string.chat_list_search, R.string.chat_list_your_profile).forEach { label ->
+            listOf(R.string.new_chat, R.string.chat_list_your_profile).forEach { label ->
                 composeRule
                     .onNodeWithContentDescription(string(label))
                     .assertWidthIsEqualTo(48.dp)
@@ -231,7 +231,7 @@ class ChatListHeaderTest {
         collapse()
 
         composeRule.onNodeWithText("12 unread").assertDoesNotExist()
-        composeRule.onNodeWithContentDescription(string(R.string.chat_list_search)).assertExists()
+        composeRule.onNodeWithContentDescription(string(R.string.new_chat)).assertExists()
     }
 
     @Test

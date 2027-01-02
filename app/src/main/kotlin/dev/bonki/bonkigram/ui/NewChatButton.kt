@@ -77,6 +77,38 @@ internal fun BarNewChatButton(
 }
 
 /**
+ * The Chats tab's search button beside the floating navigation bar, in the round button's old place (the "New chat"
+ * button moved to the header, beside the account avatar): a round [FloatingActionButton] as tall as the pill, with the
+ * search symbol, in the bar's `surfaceContainerHigh` with an `onSurfaceVariant` icon, named "Search" for screen
+ * readers. It shows while [shown] (on the Chats tab, while search is closed) and grows in and out from the circle
+ * ([NewChatButtonSlot]); [onClick] opens search.
+ */
+@Composable
+internal fun BarSearchButton(
+    shown: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    startKey: Any? = null,
+) {
+    val shape = CircleShape
+    val size = MaterialTheme.sizes.floatingNavigationBar
+    NewChatButtonSlot(shown = shown, shape = shape, modifier = modifier.size(size), startKey = startKey) { transform ->
+        FloatingToolbarDefaults.StandardFloatingActionButton(
+            onClick = onClick,
+            modifier = transform.size(size),
+            shape = shape,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ) {
+            Icon(
+                painter = painterResource(UiR.drawable.ic_search),
+                contentDescription = stringResource(ChatsR.string.chat_list_search),
+            )
+        }
+    }
+}
+
+/**
  * The rail's primary action on the Chats tab: "New chat", in search's old place (owner decisions 2026-11-06 and
  * 2026-11-07). The collapsed rail shows a round FAB, the expanded one an extended FAB with its label in a full pill
  * (`docs/DESIGN_SYSTEM.md` §6), both in `primaryContainer`. The rail's header places it at its start edge, so it
@@ -117,23 +149,23 @@ internal fun RailNewChatButton(
 }
 
 /**
- * What sits beside the floating navigation bar for [tab]: "New chat" on the Chats tab while New chat is not open
- * ([newChatOpen]), and "Add contact" on the Contacts tab (`docs/DESIGN_SYSTEM.md` §13.8). At a start [tab] is null
- * until the first destination is known; the button that comes with it is there at once, as the bar is
- * ([FloatingNavigationBar]), with nothing shown before it to fade from.
+ * What sits beside the floating navigation bar for [tab]: search on the Chats tab while search is closed
+ * ([searchOpen]; "New chat" moved to the header), and "Add contact" on the Contacts tab
+ * (`docs/DESIGN_SYSTEM.md` §13.8). At a start [tab] is null until the first destination is known; the button that
+ * comes with it is there at once, as the bar is ([FloatingNavigationBar]), with nothing shown before it to fade from.
  */
 @Composable
 internal fun BarPrimaryActions(
     tab: TopLevelDestination?,
-    newChatOpen: Boolean,
-    onNewChat: () -> Unit,
+    onSearch: () -> Unit,
     onNewContact: () -> Unit,
+    searchOpen: () -> Boolean = { false },
 ) {
     Box {
         val tabKnown = tab != null
-        BarNewChatButton(
-            shown = tab == TopLevelDestination.Chats && !newChatOpen,
-            onClick = onNewChat,
+        BarSearchButton(
+            shown = tab == TopLevelDestination.Chats && !searchOpen(),
+            onClick = onSearch,
             startKey = tabKnown,
         )
         BarAddContactButton(shown = tab == TopLevelDestination.Contacts, onClick = onNewContact, startKey = tabKnown)

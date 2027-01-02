@@ -41,6 +41,8 @@ class ChatListHeaderActions(
     val openDrafts: () -> Unit = {},
     val openUnanswered: () -> Unit = {},
     val openDownloads: () -> Unit = {},
+    // The header's "New chat" button: it took the place of the round button beside the navigation bar.
+    val openNewChat: () -> Unit = {},
     val openProxies: () -> Unit = {},
     val openFocus: () -> Unit = {},
     val openBackup: (document: String) -> Unit = {},

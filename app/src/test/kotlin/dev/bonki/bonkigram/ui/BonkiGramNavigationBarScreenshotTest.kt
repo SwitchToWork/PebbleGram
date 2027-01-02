@@ -92,7 +92,7 @@ class BonkiGramNavigationBarScreenshotTest {
                     selected = selected,
                     onSelect = {},
                     newChat = {
-                        BarPrimaryActions(tab = selected, newChatOpen = false, onNewChat = {}, onNewContact = {})
+                        BarPrimaryActions(tab = selected, onSearch = {}, onNewContact = {})
                     },
                 )
             }

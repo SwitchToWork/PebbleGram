@@ -295,9 +295,9 @@ class HolidaySnowfallTest {
         frames(MIDDLE_MILLIS)
 
         assertEquals(without, nodes())
-        val search = RuntimeEnvironment.getApplication().getString(R.string.chat_list_search)
-        composeRule.onNodeWithContentDescription(search).performClick()
-        assertEquals(1, scaffold.searches)
+        val newChat = RuntimeEnvironment.getApplication().getString(R.string.new_chat)
+        composeRule.onNodeWithContentDescription(newChat).performClick()
+        assertEquals(1, scaffold.newChats)
     }
 
     @Test

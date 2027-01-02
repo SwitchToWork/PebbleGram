@@ -312,7 +312,7 @@ fun BonkiGramApp(
                                 onSelect = { navController.selectTab(it, currentTab, tabReselection) },
                                 accountMenu = accountMenu,
                                 newChat = {
-                                    BarPrimaryActions(barTab, newChatOpen, openNewChat, openNewContact)
+                                    BarPrimaryActions(barTab, openSearch, openNewContact) { searchOpen.value }
                                 },
                                 modifier =
                                     Modifier

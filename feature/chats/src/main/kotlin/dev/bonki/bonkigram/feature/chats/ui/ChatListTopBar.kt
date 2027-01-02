@@ -139,8 +139,8 @@ internal fun ChatListScreenTopBar(
  *   ([HeaderShortcutChips], owner decision 2026-12-21), the header as tall as they measure.
  * - **Collapsed**: "Chats" in `titleLargeEmphasized` on the dense bar's height (`sizes.denseTopAppBar`, §7); the
  *   status line and the chips go, and while not connected one line says the connection's state.
- * - **Actions**: search ([HeaderSearchButton]) and the signed-in user's avatar ([HeaderAccountButton]), from
- *   [actions], on both rows.
+ * - **Actions**: "New chat" ([HeaderNewChatButton]) and the signed-in user's avatar ([HeaderAccountButton]), from
+ *   [actions], on both rows; the search button moved beside the navigation bar ([ChatListHeaderButtons]).
  *
  * In the holidays snow falls behind it once each time the app is opened, clear of its texts ([HolidaySnowfall],
  * `REQUIREMENTS.md` FR-X31).
@@ -213,9 +213,9 @@ internal fun ChatListTopBar(
                 navigationIcon = { if (selectedCount != null) ClearSelectionButton(onClearSelection) },
                 actions = {
                     if (selectedCount == null) {
-                        // "Always show download" (Settings → Bonki features): the Downloads button beside search.
+                        // "Always show download" (Settings → Bonki features): the Downloads button beside New chat.
                         if (LocalChatSwipes.current.alwaysShowDownloads) HeaderDownloadsButton(actions)
-                        HeaderSearchButton(actions)
+                        HeaderNewChatButton(actions)
                         HeaderAccountButton(summary, actions)
                     }
                 },

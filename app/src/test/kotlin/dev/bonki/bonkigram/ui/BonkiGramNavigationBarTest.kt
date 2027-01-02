@@ -510,8 +510,7 @@ class BonkiGramNavigationBarTest {
                         newChat = {
                             BarPrimaryActions(
                                 selected,
-                                newChatOpen = false,
-                                onNewChat = {},
+                                onSearch = {},
                                 onNewContact = {},
                             )
                         },

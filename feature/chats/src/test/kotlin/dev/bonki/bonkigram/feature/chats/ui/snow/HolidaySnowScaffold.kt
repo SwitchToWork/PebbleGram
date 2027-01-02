@@ -38,6 +38,7 @@ internal class HolidaySnowScaffold : LifecycleOwner {
     var isPaused by mutableStateOf(false)
     val searchOpen = mutableStateOf(false)
     var searches = 0
+    var newChats = 0
 
     /** Follows the rules, as the route does once the list shows chats. */
     fun follow() =
@@ -48,7 +49,9 @@ internal class HolidaySnowScaffold : LifecycleOwner {
 
     @Composable
     fun Content(variant: ScreenshotVariant = ScreenshotVariant.Light) {
-        val actions = remember { ChatListHeaderActions(GlobalSearchState(), searchOpen, { searches++ }, {}) }
+        val actions = remember {
+            ChatListHeaderActions(GlobalSearchState(), searchOpen, { searches++ }, {}, openNewChat = { newChats++ })
+        }
         val focus = remember { ChatListFocus(pill = { focusPill }, onOpen = {}) }
         ScreenshotTheme(variant) {
             CompositionLocalProvider(

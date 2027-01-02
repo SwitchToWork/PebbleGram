@@ -157,7 +157,7 @@ class HeaderShortcutChipsTest {
     }
 
     @Test
-    fun `the collapsed bar holds only search and the avatar`() {
+    fun `the collapsed bar holds only New chat and the avatar`() {
         show(Chips.All)
 
         composeRule.onNode(hasTestTag("chat_list")).performTouchInput { swipeUp() }
@@ -166,7 +166,7 @@ class HeaderShortcutChipsTest {
         ALL_SPOKEN.forEach {
             composeRule.onNodeWithContentDescription(it).assertDoesNotExist()
         }
-        composeRule.onNodeWithContentDescription(string(R.string.chat_list_search)).assertExists()
+        composeRule.onNodeWithContentDescription(string(R.string.new_chat)).assertExists()
         composeRule.onNodeWithContentDescription(string(R.string.chat_list_your_profile)).assertExists()
     }
 

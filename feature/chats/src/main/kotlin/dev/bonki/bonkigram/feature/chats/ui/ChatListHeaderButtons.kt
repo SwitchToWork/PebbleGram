@@ -69,6 +69,22 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
 }
 
 /**
+ * The header's "New chat" button, beside the account avatar: a [TopBarAction] with the pencil, which opens the New
+ * chat screen ([ChatListHeaderActions.openNewChat]). It took the place of the round button beside the floating
+ * navigation bar, whose place the search button took.
+ */
+@Composable
+internal fun HeaderNewChatButton(actions: ChatListHeaderActions?) {
+    val label = stringResource(R.string.new_chat)
+    TopBarAction(
+        label = label,
+        onClick = { actions?.openNewChat?.invoke() },
+        modifier = Modifier.testTag(CHAT_LIST_NEW_CHAT_TEST_TAG),
+        icon = { Icon(painterResource(UiR.drawable.ic_edit), contentDescription = null) },
+    )
+}
+
+/**
  * The header's Downloads button, while "Always show download" is on (Settings → Bonki features): a [TopBarAction]
  * with the download symbol next to the search button, which opens the Downloads page
  * ([ChatListHeaderActions.openDownloads]) as the Downloads chip does. While downloads run it shows the ring at their
@@ -207,6 +223,9 @@ private fun Modifier.keepingSize(kept: KeptSize): Modifier =
 
 /** The header's search button, for the Baseline Profile's journeys. */
 internal const val CHAT_LIST_SEARCH_TEST_TAG = "chat_list_search"
+
+/** The header's "New chat" button, for UI tests. */
+internal const val CHAT_LIST_NEW_CHAT_TEST_TAG = "chat_list_new_chat"
 
 /** The header's account button, which opens the Settings tab, for the Baseline Profile's journeys. */
 internal const val CHAT_LIST_ACCOUNT_TEST_TAG = "chat_list_account"
