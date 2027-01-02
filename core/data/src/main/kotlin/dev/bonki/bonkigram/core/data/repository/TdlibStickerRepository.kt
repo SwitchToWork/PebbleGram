@@ -11,6 +11,8 @@ import dev.bonki.bonkigram.core.data.updates.updateRouter
 import dev.bonki.bonkigram.core.domain.model.Sticker
 import dev.bonki.bonkigram.core.domain.model.StickerSetKind
 import dev.bonki.bonkigram.core.domain.model.StickerSetSummary
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersLimitOff
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersLimitRepository
 import dev.bonki.bonkigram.core.domain.repository.RecentStickersOff
 import dev.bonki.bonkigram.core.domain.repository.RecentStickersRepository
 import dev.bonki.bonkigram.core.domain.repository.StickerRepository
@@ -40,6 +42,8 @@ class TdlibStickerRepository
         @ApplicationScope private val scope: CoroutineScope,
         // Nothing kept where the local list is not wired; the app always has one.
         private val localRecent: RecentStickersRepository = RecentStickersOff,
+        // "Recent stickers limit" (TenSeiGram's setting): how many recent stickers the panel shows.
+        private val recentLimit: RecentStickersLimitRepository = RecentStickersLimitOff,
     ) : StickerRepository {
         override fun installedSets(): Flow<Outcome<List<StickerSetSummary>>> =
             client.updateRouter(scope).readOn(setOf(TdApi.UpdateInstalledStickerSets::class), { it.isRegular() }) {
@@ -58,8 +62,9 @@ class TdlibStickerRepository
                     client.request(TdApi.GetRecentStickers(false)).map { it.toStickers() }
                 },
                 localRecent.recent,
-            ) { remote, local ->
-                remote.map { list -> mergedRecent(local, list) }
+                recentLimit.limit,
+            ) { remote, local, limit ->
+                remote.map { list -> mergedRecent(local, list, limit) }
             }
 
         override fun favoriteStickers(): Flow<Outcome<List<Sticker>>> =
@@ -160,11 +165,16 @@ private object ReadNow : TdApi.Update() {
     override fun getConstructor() = 0
 }
 
-/** [local] (newest first) ahead of Telegram's [remote], without repeats, at most [RecentStickersRepository.MAX]. */
+/**
+ * [local] (newest first) ahead of Telegram's [remote], without repeats, at most [limit] (the "Recent stickers limit"
+ * setting, never more than [RecentStickersRepository.MAX]).
+ */
 private fun mergedRecent(
     local: List<Sticker>,
     remote: List<Sticker>,
+    limit: Int,
 ): List<Sticker> {
     val seen = local.mapTo(mutableSetOf()) { it.file.id }
-    return (local + remote.filter { it.file.id !in seen }).take(RecentStickersRepository.MAX)
+    val most = limit.coerceAtMost(RecentStickersRepository.MAX)
+    return (local + remote.filter { it.file.id !in seen }).take(most)
 }

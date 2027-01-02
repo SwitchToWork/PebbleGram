@@ -44,6 +44,7 @@ internal fun BonkiFeaturesRoute(
     privateDnsViewModel: PrivateDnsViewModel = hiltViewModel(),
     bypassProtectedViewModel: BypassProtectedViewModel = hiltViewModel(),
     extremeSpeedViewModel: ExtremeSpeedViewModel = hiltViewModel(),
+    recentStickersLimitViewModel: RecentStickersLimitViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -71,6 +72,7 @@ internal fun BonkiFeaturesRoute(
         privateDnsViewModel.errors,
         bypassProtectedViewModel.errors,
         extremeSpeedViewModel.errors,
+        recentStickersLimitViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -109,6 +111,7 @@ internal fun BonkiFeaturesRoute(
         privateDnsHost = privateDnsViewModel.host.collectAsStateWithLifecycle().value,
         bypassProtected = bypassProtectedViewModel.enabled.collectAsStateWithLifecycle().value,
         extremeSpeed = extremeSpeedViewModel.enabled.collectAsStateWithLifecycle().value,
+        recentStickersLimit = recentStickersLimitViewModel.limit.collectAsStateWithLifecycle().value,
         onHideStickerTimeChange = stickerTimeSettingViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
         stickerProblem = stickerProblem,
@@ -166,11 +169,13 @@ internal fun BonkiFeaturesScreen(
     privateDnsHost: String? = null,
     bypassProtected: Boolean? = null,
     extremeSpeed: Boolean? = null,
+    recentStickersLimit: Int? = null,
     onAutoTranslateChange: (Boolean) -> Unit = {},
     onDisableSecureFlagChange: (Boolean) -> Unit = {},
     onPrivateDnsHostChange: (String) -> Unit = {},
     onBypassProtectedChange: (Boolean) -> Unit = {},
     onExtremeSpeedChange: (Boolean) -> Unit = {},
+    onRecentStickersLimitChange: (Int) -> Unit = {},
     videoStickerDecoder: String? = null,
     stickerProblem: String? = null,
 ) {
@@ -195,6 +200,7 @@ internal fun BonkiFeaturesScreen(
             disableSecureFlag?.let { disableSecureFlagItem(it, onDisableSecureFlagChange) }
             bypassProtected?.let { bypassProtectedItem(it, onBypassProtectedChange) }
             extremeSpeed?.let { extremeSpeedItem(it, onExtremeSpeedChange) }
+            recentStickersLimitItem(recentStickersLimit, onRecentStickersLimitChange)
             privateDnsHost?.let { privateDnsItem(it, onPrivateDnsHostChange) }
         }
         SettingsGroup(

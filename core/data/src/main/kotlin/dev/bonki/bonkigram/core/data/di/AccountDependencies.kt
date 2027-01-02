@@ -105,4 +105,7 @@ interface AccountDependencies {
 
     /** "Extreme speed" (TenSeiGram's boost): TDLib's parallel sessions, while the setting is on. */
     fun extremeSpeedRepository(): ExtremeSpeedRepository
+
+    /** "Recent stickers limit" (TenSeiGram's setting): how many recent stickers the panel keeps and shows. */
+    fun recentStickersLimitRepository(): RecentStickersLimitRepository
 }

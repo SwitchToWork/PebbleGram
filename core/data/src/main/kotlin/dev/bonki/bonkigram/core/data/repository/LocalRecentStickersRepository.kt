@@ -10,12 +10,15 @@ import dev.bonki.bonkigram.core.domain.model.Sticker
 import dev.bonki.bonkigram.core.domain.model.StickerFormat
 import dev.bonki.bonkigram.core.domain.model.Thumbnail
 import dev.bonki.bonkigram.core.domain.model.ThumbnailFormat
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersLimitOff
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersLimitRepository
 import dev.bonki.bonkigram.core.domain.repository.RecentStickersRepository
 import dev.bonki.bonkigram.core.tdlib.AccountSlot
 import dev.bonki.bonkigram.core.tdlib.TdlibDirectories
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -35,6 +38,8 @@ class LocalRecentStickersRepository
         @ApplicationContext context: Context,
         slot: AccountSlot,
         @Dispatcher(IO) private val io: CoroutineDispatcher,
+        // "Recent stickers limit" (TenSeiGram's setting): how many to keep; the default keeps them all.
+        private val limit: RecentStickersLimitRepository = RecentStickersLimitOff,
     ) : RecentStickersRepository {
         private val file = TdlibDirectories.of(context.filesDir, slot).root.resolve(FILE_NAME)
 
@@ -43,8 +48,9 @@ class LocalRecentStickersRepository
         override val recent: Flow<List<Sticker>> = stickers
 
         override suspend fun remember(sticker: Sticker) {
+            val most = limit.limit.first().coerceAtMost(RecentStickersRepository.MAX)
             stickers.update { list ->
-                (listOf(sticker) + list.filterNot { it.file.id == sticker.file.id }).take(RecentStickersRepository.MAX)
+                (listOf(sticker) + list.filterNot { it.file.id == sticker.file.id }).take(most)
             }
             withContext(io) { write(stickers.value) }
         }
