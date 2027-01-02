@@ -24,7 +24,7 @@ import javax.inject.Singleton
 
 /**
  * [MessageMenuSettingsRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). A file that
- * cannot be read, a missing key and an unknown name read as next to the message, with nothing switched off. What is
+ * cannot be read, a missing key and an unknown name read as from the bottom, with nothing switched off. What is
  * switched off is stored, not what shows, so an action added later shows at first.
  */
 @Singleton
@@ -69,7 +69,7 @@ class DataStoreMessageMenuSettingsRepository
     }
 
 private fun savedStyle(name: String?): MessageMenuStyle =
-    MessageMenuStyle.entries.firstOrNull { it.name == name } ?: MessageMenuStyle.NextToMessage
+    MessageMenuStyle.entries.firstOrNull { it.name == name } ?: MessageMenuStyle.FromBottom
 
 // The keys in the settings file, whose values are the styles' and the items' names; renaming any loses what users saved
 // under it.

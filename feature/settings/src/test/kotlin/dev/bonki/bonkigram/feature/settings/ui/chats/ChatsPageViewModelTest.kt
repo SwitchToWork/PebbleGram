@@ -307,12 +307,12 @@ class ChatsPageViewModelTest {
     fun `where a message's menu opens shows, also after its page changes it`() =
         runTest {
             val viewModel = viewModel()
-            assertEquals(MessageMenuStyle.NextToMessage, viewModel.content.messageMenu)
+            assertEquals(MessageMenuStyle.FromBottom, viewModel.content.messageMenu)
 
-            messageMenu.setStyle(MessageMenuStyle.FromBottom)
+            messageMenu.setStyle(MessageMenuStyle.NextToMessage)
             runCurrent()
 
-            assertEquals(MessageMenuStyle.FromBottom, viewModel.content.messageMenu)
+            assertEquals(MessageMenuStyle.NextToMessage, viewModel.content.messageMenu)
         }
 
     @Test

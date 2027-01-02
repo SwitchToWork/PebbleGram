@@ -26,7 +26,7 @@ class MessageMenuViewModel
     constructor(
         settings: MessageMenuSettingsRepository,
     ) : ViewModel() {
-        val style: StateFlow<MessageMenuStyle> = settings.style.whileSubscribed(MessageMenuStyle.NextToMessage)
+        val style: StateFlow<MessageMenuStyle> = settings.style.whileSubscribed(MessageMenuStyle.FromBottom)
 
         val switchedOff: StateFlow<ImmutableSet<MessageMenuItem>> =
             settings.switchedOff.whileSubscribed(persistentSetOf())
@@ -40,7 +40,7 @@ class MessageMenuViewModel
     }
 
 /** Where the actions of the messages below open ([rememberMessageLiftState]); the page's route provides it. */
-internal val LocalMessageMenuStyle = staticCompositionLocalOf { MessageMenuStyle.NextToMessage }
+internal val LocalMessageMenuStyle = staticCompositionLocalOf { MessageMenuStyle.FromBottom }
 
 /** What the user switched off for the menus of the messages below; the page's route provides it. */
 internal val LocalSwitchedOffActions = staticCompositionLocalOf<ImmutableSet<MessageMenuItem>> { persistentSetOf() }

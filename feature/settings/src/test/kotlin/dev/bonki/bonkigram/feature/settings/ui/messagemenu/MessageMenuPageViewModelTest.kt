@@ -47,13 +47,13 @@ class MessageMenuPageViewModelTest {
             val viewModel = viewModel()
             assertNull(viewModel.uiState.value.style)
             runCurrent()
-            assertEquals(MessageMenuStyle.NextToMessage, viewModel.uiState.value.style)
+            assertEquals(MessageMenuStyle.FromBottom, viewModel.uiState.value.style)
 
-            viewModel.onEvent(MessageMenuPageEvent.SetStyle(MessageMenuStyle.FromBottom))
+            viewModel.onEvent(MessageMenuPageEvent.SetStyle(MessageMenuStyle.NextToMessage))
             runCurrent()
 
-            assertEquals(MessageMenuStyle.FromBottom, settings.style.value)
-            assertEquals(MessageMenuStyle.FromBottom, viewModel.uiState.value.style)
+            assertEquals(MessageMenuStyle.NextToMessage, settings.style.value)
+            assertEquals(MessageMenuStyle.NextToMessage, viewModel.uiState.value.style)
         }
 
     @Test
@@ -104,10 +104,10 @@ class MessageMenuPageViewModelTest {
             val effects = mutableListOf<MessageMenuPageEffect>()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.effects.toList(effects) }
 
-            viewModel.onEvent(MessageMenuPageEvent.SetStyle(MessageMenuStyle.FromBottom))
+            viewModel.onEvent(MessageMenuPageEvent.SetStyle(MessageMenuStyle.NextToMessage))
             runCurrent()
 
-            assertEquals(MessageMenuStyle.NextToMessage, viewModel.uiState.value.style)
+            assertEquals(MessageMenuStyle.FromBottom, viewModel.uiState.value.style)
             assertEquals(listOf<MessageMenuPageEffect>(MessageMenuPageEffect.ShowError(full)), effects)
 
             viewModel.onEvent(MessageMenuPageEvent.SetShown(MessageMenuItem.Copy, shown = false))

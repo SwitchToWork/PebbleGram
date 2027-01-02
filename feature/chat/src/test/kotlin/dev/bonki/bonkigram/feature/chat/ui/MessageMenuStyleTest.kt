@@ -88,9 +88,9 @@ class MessageMenuStyleTest {
     }
 
     @Test
-    fun `the chat follows the setting, next to the message until it is read`() =
+    fun `the chat follows the setting, from the bottom until it is read`() =
         withSettings(FakeMessageMenuSettingsRepository(MessageMenuStyle.FromBottom)) { settings, viewModel ->
-            assertEquals(MessageMenuStyle.NextToMessage, viewModel.style.value)
+            assertEquals(MessageMenuStyle.FromBottom, viewModel.style.value)
 
             backgroundScope.launch { viewModel.style.collect {} }
             runCurrent()

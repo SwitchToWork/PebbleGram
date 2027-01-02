@@ -59,7 +59,7 @@ sealed interface ChatsPageUiState {
         val unanswered: UnansweredSettings = UnansweredSettings(),
         val listens: Boolean = true,
         val miniApps: Boolean = false,
-        val messageMenu: MessageMenuStyle = MessageMenuStyle.NextToMessage,
+        val messageMenu: MessageMenuStyle = MessageMenuStyle.FromBottom,
         val swipeToReply: SwipeToReplyDirection = SwipeToReplyDirection.TowardEnd,
     ) : ChatsPageUiState
 }

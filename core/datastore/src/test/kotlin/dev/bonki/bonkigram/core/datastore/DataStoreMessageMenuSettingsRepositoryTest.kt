@@ -43,8 +43,8 @@ class DataStoreMessageMenuSettingsRepositoryTest {
         PreferenceDataStoreFactory.create(scope = scope, produceFile = { file })
 
     @Test
-    fun `a message's actions open next to it until the user chooses the bottom`() =
-        runTest { assertEquals(NextToMessage, DataStoreMessageMenuSettingsRepository(dataStore()).style.first()) }
+    fun `a message's actions open from the bottom until the user chooses otherwise`() =
+        runTest { assertEquals(FromBottom, DataStoreMessageMenuSettingsRepository(dataStore()).style.first()) }
 
     @Test
     fun `emits each change as it is saved`() =
@@ -52,13 +52,13 @@ class DataStoreMessageMenuSettingsRepositoryTest {
             val repository = DataStoreMessageMenuSettingsRepository(dataStore())
 
             repository.style.test {
-                assertEquals(NextToMessage, awaitItem())
-
-                assertEquals(Outcome.Success(Unit), repository.setStyle(FromBottom))
                 assertEquals(FromBottom, awaitItem())
 
-                repository.setStyle(NextToMessage)
+                assertEquals(Outcome.Success(Unit), repository.setStyle(NextToMessage))
                 assertEquals(NextToMessage, awaitItem())
+
+                repository.setStyle(FromBottom)
+                assertEquals(FromBottom, awaitItem())
             }
         }
 
@@ -73,20 +73,20 @@ class DataStoreMessageMenuSettingsRepositoryTest {
         }
 
     @Test
-    fun `a choice this version does not know reads as next to the message`() =
+    fun `a choice this version does not know reads as from the bottom`() =
         runTest {
             val dataStore = dataStore()
             dataStore.edit { it[stringPreferencesKey("chat.message_menu")] = "Sideways" }
 
-            assertEquals(NextToMessage, DataStoreMessageMenuSettingsRepository(dataStore).style.first())
+            assertEquals(FromBottom, DataStoreMessageMenuSettingsRepository(dataStore).style.first())
         }
 
     @Test
-    fun `a choice that cannot be read is next to the message, and saving it fails`() =
+    fun `a choice that cannot be read is from the bottom, and saving it fails`() =
         runTest {
             val repository = DataStoreMessageMenuSettingsRepository(FailingDataStore())
 
-            assertEquals(NextToMessage, repository.style.first())
+            assertEquals(FromBottom, repository.style.first())
             val saved = repository.setStyle(FromBottom)
             assertTrue((saved as Outcome.Failure).error is DomainError.Unknown)
         }

@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.update
 
 /** [MessageMenuSettingsRepository] in memory: next to the message with nothing switched off at first, as in the app. */
 class FakeMessageMenuSettingsRepository(
-    style: MessageMenuStyle = MessageMenuStyle.NextToMessage,
+    style: MessageMenuStyle = MessageMenuStyle.FromBottom,
     switchedOff: PersistentSet<MessageMenuItem> = persistentSetOf(),
 ) : MessageMenuSettingsRepository {
     override val style = MutableStateFlow(style)
