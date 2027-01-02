@@ -276,6 +276,11 @@
         <item quantity="one">%d snippet</item>
         <item quantity="other">%d snippets</item>
     </plurals>
+    <!-- The members suggested while a mention is typed ("@ali"). -->
+    <plurals name="mention_suggestions">
+        <item quantity="one">%d member</item>
+        <item quantity="other">%d members</item>
+    </plurals>
     <string name="bot_start">Start</string>
     <!-- Inline bots ("@gif cats"): results above the composer. -->
     <string name="inline_result_send">Send</string>

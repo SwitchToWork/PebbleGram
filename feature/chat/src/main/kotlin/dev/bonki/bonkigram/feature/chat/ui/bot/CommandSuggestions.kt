@@ -110,7 +110,7 @@ internal fun CommandSuggestionList(
     val count = commands.size + snippets.size
     val listState = rememberLazyListState()
     LaunchedEffect(highlighted) { if (highlighted >= 0) listState.animateScrollToItem(highlighted) }
-    val title = suggestionsTitle(commands.size, snippets.size)
+    val title = suggestionsTitle(commands.size, snippets.size, suggestions.members.size)
     val colors = ListItemDefaults.segmentedColors(containerColor = composerBarColor())
     val motion = rememberItemMotion()
     LazyColumn(
@@ -147,6 +147,33 @@ internal fun CommandSuggestionList(
             )
         }
         snippetItems(suggestions, highlighted, bots, SnippetRowLook(colors, motion))
+        mentionItems(suggestions, highlighted, bots, SnippetRowLook(colors, motion))
+    }
+}
+
+/** The suggested members' rows, after the snippets' in the same group, while a mention is typed. */
+private fun LazyListScope.mentionItems(
+    suggestions: CommandSuggestions,
+    highlighted: Int,
+    bots: BotInput,
+    look: SnippetRowLook,
+) {
+    val offset = suggestions.commands.size + suggestions.snippets.size
+    val count = offset + suggestions.members.size
+    itemsIndexed(
+        suggestions.members,
+        key = { _, member -> "member-${member.userId}" },
+        contentType = { _, _ -> CONTENT_TYPE_MENTION },
+    ) { index, member ->
+        MentionSuggestionRow(
+            member = member,
+            matched = suggestions.query.length,
+            selected = offset + index == highlighted,
+            shapes = ListItemDefaults.segmentedShapes(offset + index, count),
+            colors = look.colors,
+            onInsert = { bots.onInsertMention(member.userId) },
+            modifier = Modifier.animateItem(this, look.motion),
+        )
     }
 }
 
@@ -187,10 +214,12 @@ private fun LazyListScope.snippetItems(
 private fun suggestionsTitle(
     commands: Int,
     snippets: Int,
+    mentions: Int = 0,
 ): String =
     listOfNotNull(
         pluralStringResource(R.plurals.bot_command_suggestions, commands, commands).takeIf { commands > 0 },
         pluralStringResource(R.plurals.snippet_suggestions, snippets, snippets).takeIf { snippets > 0 },
+        pluralStringResource(R.plurals.mention_suggestions, mentions, mentions).takeIf { mentions > 0 },
     ).joinToString(", ")
 
 /** The tallest the suggestions get: about four rows (the emoji panel's height), at most a third of the window. */
@@ -241,10 +270,11 @@ internal class CommandSuggestionsState {
     ): Boolean {
         if (event.type != KeyEventType.KeyDown || !isShown(suggestions) || suggestions == null) return false
         val commands = suggestions.commands
-        val last = commands.size + suggestions.snippets.size - 1
+        val last = commands.size + suggestions.snippets.size + suggestions.members.size - 1
         val index = highlighted.coerceIn(0, last)
         val command = commands.getOrNull(index)?.text
         val snippet = suggestions.snippets.getOrNull(index - commands.size)?.id
+        val member = suggestions.members.getOrNull(index - commands.size - suggestions.snippets.size)?.userId
         return when {
             event.key == Key.DirectionDown -> {
                 highlighted = (highlighted + 1).coerceAtMost(last)
@@ -258,6 +288,7 @@ internal class CommandSuggestionsState {
 
             event.isHardwareEnter() || (event.key == Key.Tab && !event.isShiftPressed) -> {
                 when {
+                    command == null && snippet == null -> member?.let(bots.onInsertMention)
                     command == null -> snippet?.let(bots.onInsertSnippet)
                     event.key == Key.Tab -> bots.onInsertCommand(command)
                     else -> bots.onSendCommand(command)
@@ -295,6 +326,7 @@ private const val WINDOW_FRACTION = 3
 
 private const val CONTENT_TYPE_COMMAND = "command"
 private const val CONTENT_TYPE_SNIPPET = "snippet"
+private const val CONTENT_TYPE_MENTION = "mention"
 
 /** The suggestions, for UI tests. */
 internal const val SUGGESTIONS_TEST_TAG = "command_suggestions"

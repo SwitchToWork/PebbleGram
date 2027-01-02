@@ -62,14 +62,31 @@ data class BotCommandsSheet(
 /**
  * What "/" suggests above the composer: while the field holds a command being typed ("/sta") the [commands] it starts,
  * in the bots' order, then, while a "/" word is typed anywhere, the [snippets] whose names it starts, in the user's
- * order (`REQUIREMENTS.md` FR-X2); [query] is what follows the "/".
+ * order (`REQUIREMENTS.md` FR-X2); [query] is what follows the "/". While a mention is being typed ("@ali") the
+ * [members] whose names or usernames start with it come instead, in the chat's order; [query] is then what follows
+ * the "@".
  */
 @Immutable
 data class CommandSuggestions(
     val query: String,
     val commands: ImmutableList<BotCommandItem>,
     val snippets: ImmutableList<Snippet> = persistentListOf(),
+    val members: ImmutableList<MentionCandidate> = persistentListOf(),
 )
+
+/**
+ * A member offered for the mention being typed: [userId], their [name] (the full name, as shown), their [username]
+ * without the "@" (empty where they have none) and [photo].
+ */
+@Immutable
+data class MentionCandidate(
+    val userId: Long,
+    val name: UiText,
+    val username: String,
+    val photo: ProfilePhoto?,
+) {
+    override fun toString() = "MentionCandidate(userId=$userId, username=$username, …)"
+}
 
 /**
  * What a bot shows in its empty chat (td_api.tl `botInfo`): [description], "What can this bot do?", with its [photo] or

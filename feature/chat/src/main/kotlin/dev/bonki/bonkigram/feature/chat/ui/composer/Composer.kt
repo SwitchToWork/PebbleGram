@@ -569,6 +569,7 @@ internal class BotInput(
     val onSendCommand: (String) -> Unit = {},
     val onInsertCommand: (String) -> Unit = {},
     val onInsertSnippet: (id: Long) -> Unit = {},
+    val onInsertMention: (userId: Long) -> Unit = {},
     val onOpenSnippets: () -> Unit = {},
     val onMenu: () -> Unit = {},
     val onStart: () -> Unit = {},

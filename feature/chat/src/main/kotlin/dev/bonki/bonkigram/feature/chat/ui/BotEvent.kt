@@ -40,6 +40,11 @@ sealed interface BotEvent : ChatEvent {
         val id: Long,
     ) : BotEvent
 
+    /** A suggested member chosen for a mention being typed: their "@username" in place of the "@word", never sent. */
+    data class InsertMention(
+        val userId: Long,
+    ) : BotEvent
+
     /** "Start" in an empty bot chat or after a start link: the bot is started, with the link's parameter if any. */
     data object Start : BotEvent
 

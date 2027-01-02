@@ -7,9 +7,13 @@ import dev.bonki.bonkigram.core.common.result.onFailure
 import dev.bonki.bonkigram.core.domain.model.BotCommand
 import dev.bonki.bonkigram.core.domain.model.ChatBots
 import dev.bonki.bonkigram.core.domain.model.FormattedText
+import dev.bonki.bonkigram.core.domain.model.GroupMember
+import dev.bonki.bonkigram.core.domain.model.MemberFilter
+import dev.bonki.bonkigram.core.domain.model.MessageSender
 import dev.bonki.bonkigram.core.domain.model.SendOptions
 import dev.bonki.bonkigram.core.domain.model.User
 import dev.bonki.bonkigram.core.domain.repository.ChatRepository
+import dev.bonki.bonkigram.core.domain.repository.GroupInfoRepository
 import dev.bonki.bonkigram.core.domain.repository.MessageRepository
 import dev.bonki.bonkigram.core.domain.repository.UserRepository
 import dev.bonki.bonkigram.core.navigation.MiniAppRoute
@@ -29,6 +33,7 @@ import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -38,6 +43,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
@@ -72,11 +79,11 @@ import kotlinx.coroutines.launch
  *
  * Runs in [scope], the view model's, on the main thread, as the text field.
  */
-@Suppress("LongParameterList") // The chat, where its bots, messages and composer come from, and what it tells.
+@Suppress("LongParameterList", "TooManyFunctions") // The chat, where its bots, messages and composer come from.
 internal class ChatBotCommands(
     private val chatId: Long,
     private val sources: SlashSources,
-    users: UserRepository,
+    private val users: UserRepository,
     chats: ChatRepository,
     private val messages: MessageRepository,
     private val composer: ChatComposer,
@@ -86,6 +93,8 @@ internal class ChatBotCommands(
     private val onEffect: (ChatEffect) -> Unit,
     private val log: ChatLog,
     confirmsCommands: Flow<Boolean> = flowOf(false),
+    // The chat's members, for the mentions being typed ("@ali"); null where none are looked up.
+    private val groups: GroupInfoRepository? = null,
 ) {
     private val confirms = confirmsCommands.stateIn(scope, SharingStarted.Eagerly, false)
 
@@ -176,36 +185,75 @@ internal class ChatBotCommands(
      * The commands suggested for the command being typed, then the snippets for the "/" word before the cursor; null
      * while neither is typed or nothing matches, and while a message is edited.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     val suggestions: StateFlow<CommandSuggestions?> =
         combine(
             snapshotFlow { typedQueries() }.distinctUntilChanged(),
             composer.mode,
-            commands,
-            sources.snippets.snippets,
-        ) { (command, snippet), mode, commands, snippets ->
-            if (mode is ComposerMode.Editing) return@combine null
-            val matching = command?.let(commands::startingWith).orEmpty().toImmutableList()
-            val named =
-                snippet
-                    ?.query
-                    ?.let(snippets::namedFrom)
-                    .orEmpty()
-                    .toImmutableList()
-            if (matching.isEmpty() &&
-                named.isEmpty()
-            ) {
-                null
-            } else {
-                CommandSuggestions(command ?: snippet?.query.orEmpty(), matching, named)
-            }
-        }.distinctUntilChanged()
+        ) { words, mode -> words to mode }
+            .flatMapLatest { (words, mode) ->
+                when {
+                    mode is ComposerMode.Editing -> flowOf(null)
+                    // A mention being typed: the chat's members, as entinyGram's mention list shows them.
+                    words.mention != null -> mentionSuggestions(words.mention)
+                    else -> commandSuggestions(words)
+                }
+            }.distinctUntilChanged()
             .stateIn(scope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
-    /** The command and the snippet name being typed in the field, each null when there is none. */
-    private fun typedQueries(): Pair<String?, SlashWord?> {
+    /** The commands for the command being typed, then the snippets for the "/" word before the cursor. */
+    private fun commandSuggestions(words: TypedWords): Flow<CommandSuggestions?> =
+        combine(commands, sources.snippets.snippets) { commands, snippets ->
+            val matching = words.command?.let(commands::startingWith).orEmpty().toImmutableList()
+            val named = words.snippet?.query?.let(snippets::namedFrom).orEmpty().toImmutableList()
+            if (matching.isEmpty() && named.isEmpty()) {
+                null
+            } else {
+                CommandSuggestions(words.command ?: words.snippet?.query.orEmpty(), matching, named)
+            }
+        }
+
+    /** The chat's members whose names or usernames start with the mention [word] being typed. */
+    private fun mentionSuggestions(word: MentionWord): Flow<CommandSuggestions?> =
+        flow {
+            val known = users.users.first()
+            val found = groups?.members(chatId, MemberFilter.Recent, word.query, limit = MENTION_LIMIT)
+            val members =
+                (found as? Outcome.Success)
+                    ?.value
+                    ?.members
+                    .orEmpty()
+                    .mapNotNull { member -> candidate(member, known) }
+                    .toImmutableList()
+            emit(
+                if (members.isEmpty()) {
+                    null
+                } else {
+                    CommandSuggestions(word.query, persistentListOf(), persistentListOf(), members)
+                },
+            )
+        }
+
+    /** [member] as a mention suggestion: a user with a username, the only ones an "@name" can name. */
+    private fun candidate(
+        member: GroupMember,
+        known: ImmutableMap<Long, User>,
+    ): MentionCandidate? {
+        val userId = (member.sender as? MessageSender.User)?.userId ?: return null
+        val user = known[userId] ?: return null
+        val username = user.usernames.firstOrNull() ?: return null
+        return MentionCandidate(userId, user.fullName(), username, user.profilePhoto)
+    }
+
+    /** The command, the snippet name and the mention being typed in the field, each null when there is none. */
+    private fun typedQueries(): TypedWords {
         val state = composer.text.state
         val cursor = state.selection.takeIf { it.collapsed }?.end ?: -1
-        return commandQuery(state.text) to snippetQuery(state.text, cursor)
+        return TypedWords(
+            command = commandQuery(state.text),
+            snippet = snippetQuery(state.text, cursor),
+            mention = mentionQuery(state.text, cursor),
+        )
     }
 
     /** Takes the start parameter of a link to this bot as it comes, also while the conversation is open. */
@@ -261,6 +309,10 @@ internal class ChatBotCommands(
 
             is BotEvent.InsertSnippet -> {
                 insertSnippet(event.id)
+            }
+
+            is BotEvent.InsertMention -> {
+                insertMention(event.userId)
             }
 
             BotEvent.Start -> {
@@ -337,6 +389,15 @@ internal class ChatBotCommands(
                 ?.firstOrNull { it.id == id }
                 ?.text ?: return
         composer.text.replaceRange(word.start, word.end, text)
+        onEffect(ChatEffect.FocusComposer)
+    }
+
+    /** Puts the mention of [userId] in place of the "@word" typed for it, and focuses the field. */
+    private fun insertMention(userId: Long) {
+        val word = mentionQuery(composer.text.state.text, composer.text.state.selection.end) ?: return
+        val member = suggestions.value?.members?.firstOrNull { it.userId == userId } ?: return
+        if (member.username.isEmpty()) return
+        composer.text.replaceRange(word.start, word.end, "@${member.username} ")
         onEffect(ChatEffect.FocusComposer)
     }
 
@@ -427,3 +488,13 @@ private fun BotCommand.toItem(
         bot = CommandBot(botUserId, bot?.fullName() ?: UiText.Plain(""), bot?.profilePhoto),
     )
 }
+
+/** The command, the snippet name and the mention being typed in the composer's field, each null when there is none. */
+private data class TypedWords(
+    val command: String?,
+    val snippet: SlashWord?,
+    val mention: MentionWord?,
+)
+
+/** The most members a mention suggests at once. */
+private const val MENTION_LIMIT = 20

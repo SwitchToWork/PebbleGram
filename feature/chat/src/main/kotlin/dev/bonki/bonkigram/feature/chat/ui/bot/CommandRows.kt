@@ -1,5 +1,6 @@
 package dev.bonki.bonkigram.feature.chat.ui.bot
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -184,5 +185,57 @@ private fun highlighted(
         append(text.take(1))
         withStyle(match) { append(text.substring(1, end)) }
         append(text.substring(end))
+    }
+}
+
+/**
+ * A member suggested for the mention being typed: their avatar, name and "@username", the part the typed letters
+ * matched in the accent color; a tap puts the mention in place of the "@word" ([onInsert]).
+ */
+@Composable
+internal fun MentionSuggestionRow(
+    member: MentionCandidate,
+    matched: Int,
+    selected: Boolean,
+    shapes: ListItemShapes,
+    colors: ListItemColors,
+    onInsert: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    val match =
+        SpanStyle(color = colorScheme.primary, fontWeight = MaterialTheme.typography.bodyLargeEmphasized.fontWeight)
+    val username = "@${member.username}"
+    val handle = remember(username, matched, match) { highlighted(username, matched, match) }
+    SegmentedListItem(
+        selected = selected,
+        onClick = onInsert,
+        shapes = shapes,
+        modifier = modifier,
+        colors = colors,
+        leadingContent = {
+            Avatar(
+                photo = member.photo,
+                name = member.name.resolve(),
+                id = member.userId,
+                size = MaterialTheme.sizes.avatarSmall,
+                onlineRingColor = colors.containerColor,
+            )
+        },
+    ) {
+        Column {
+            Text(
+                text = member.name.resolve(),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyLarge.userContent,
+            )
+            Text(
+                text = handle,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium.userContent,
+            )
+        }
     }
 }
