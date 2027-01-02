@@ -150,7 +150,13 @@ internal fun SenderNameAbove(
     ) {
         Text(
             text = bubble.sender.resolve(),
-            modifier = Modifier.openProfileTarget(bubble.senderUserId, MaterialTheme.shapes.extraSmall, onEvent),
+            modifier =
+                Modifier.openSenderTarget(
+                    bubble.senderUserId,
+                    bubble.senderChatId,
+                    MaterialTheme.shapes.extraSmall,
+                    onEvent,
+                ),
             color = hue.ink,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

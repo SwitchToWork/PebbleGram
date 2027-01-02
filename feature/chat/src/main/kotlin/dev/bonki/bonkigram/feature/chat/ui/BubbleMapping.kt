@@ -87,6 +87,7 @@ private fun ItemInputs.toBubble(content: MessageContent): ChatItem.Bubble {
         resendWait = (album.ifEmpty { listOf(message) }).mapNotNull { it.resendAt }.maxOrNull()?.let(::ResendWait),
         isRefusedBySlowMode = (album.ifEmpty { listOf(message) }).any { it.isRefusedBySlowMode },
         senderUserId = (message.sender as? MessageSender.User)?.userId?.takeIf { showsSender },
+        senderChatId = (message.sender as? MessageSender.Chat)?.chatId?.takeIf { showsSender },
         forwardedFrom = message.forwardInfo?.takeUnless { message.isFromItsChannel }?.let(::forwardedFrom),
         reply = reply?.let { toQuote(it) },
         content = content,

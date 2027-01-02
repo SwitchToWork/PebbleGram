@@ -33,6 +33,24 @@ internal fun Modifier.openProfileTarget(
 }
 
 /**
+ * Opens the sender of a message where a tap on their name or avatar goes: the profile of user [userId]
+ * ([ChatEvent.OpenProfile]) or, for a chat that sent it (a channel posting in a group), the chat [chatId]
+ * ([ChatEvent.OpenChat]); nothing where neither applies.
+ */
+@Composable
+internal fun Modifier.openSenderTarget(
+    userId: Long?,
+    chatId: Long?,
+    shape: Shape,
+    onEvent: (ChatEvent) -> Unit,
+): Modifier {
+    if (userId != null) return openProfileTarget(userId, shape, onEvent)
+    if (chatId == null) return this
+    val open = remember(chatId, onEvent) { { onEvent(ChatEvent.OpenChat(chatId)) } }
+    return openTarget(R.string.chat_open_chat, shape, open)
+}
+
+/**
  * Sends [onClick] when this part of a bubble is clicked: a button labelled [label] on a 48 dp touch target that moves
  * nothing ([touchTarget]), focusable by the keyboard, with Material's pressed, hover and focus states clipped to
  * [shape]. The label is read from the resources in the semantics block, only when something reads it.

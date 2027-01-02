@@ -103,9 +103,13 @@ internal fun uploadAction(uploads: Map<Long, *>): ContentAction? =
         ContentAction(R.string.attach_cancel_upload, ChatEvent.CancelUpload(it))
     }
 
-/** Opening the sender's profile, for an incoming message of a user in a group chat; null otherwise. */
+/**
+ * Opening the sender: the profile of a user who sent an incoming message in a group chat, or the chat of a channel
+ * that posted there; null otherwise.
+ */
 internal fun profileAction(bubble: ChatItem.Bubble): ContentAction? =
     bubble.senderUserId?.let { ContentAction(R.string.chat_open_profile, ChatEvent.OpenProfile(it)) }
+        ?: bubble.senderChatId?.let { ContentAction(R.string.chat_open_chat, ChatEvent.OpenChat(it)) }
 
 /** Opening where a forwarded message comes from ([ForwardSource]); null for a message that was not forwarded. */
 internal fun forwardSourceAction(bubble: ChatItem.Bubble): ContentAction? =

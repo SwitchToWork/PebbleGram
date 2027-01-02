@@ -271,7 +271,9 @@ internal fun BubbleRowContent(
         isOutgoing = bubble.isOutgoing,
         modifier = modifier.privacyReveal(privacy),
         avatarColumn = {
-            if (bubble.hasAvatarColumn) SenderAvatarColumn(bubble.avatar, shown, bubble.senderUserId, onEvent)
+            if (bubble.hasAvatarColumn) {
+                SenderAvatarColumn(bubble.avatar, shown, bubble.senderUserId, onEvent, bubble.senderChatId)
+            }
         },
     ) {
         val messageBubble: @Composable (Modifier) -> Unit = { bubbleModifier ->
@@ -541,7 +543,13 @@ internal fun BubbleHeader(
                 text = bubble.sender.resolve(),
                 // Its touch target reaches past the line, without moving what is around it; in the list, the bubble's
                 // own semantics offer the profile to screen readers.
-                modifier = Modifier.openProfileTarget(bubble.senderUserId, MaterialTheme.shapes.extraSmall, onEvent),
+                modifier =
+                    Modifier.openSenderTarget(
+                        bubble.senderUserId,
+                        bubble.senderChatId,
+                        MaterialTheme.shapes.extraSmall,
+                        onEvent,
+                    ),
                 color = nameColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

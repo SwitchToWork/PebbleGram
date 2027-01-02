@@ -361,6 +361,7 @@ internal fun SenderAvatarColumn(
     modifier: Modifier = Modifier,
     userId: Long? = null,
     onEvent: (ChatEvent) -> Unit = {},
+    chatId: Long? = null,
 ) {
     val size = MaterialTheme.sizes.avatarExtraSmall
     if (avatar != null) {
@@ -369,7 +370,7 @@ internal fun SenderAvatarColumn(
             name = avatar.name.resolve(),
             id = avatar.id,
             size = size,
-            modifier = modifier.messageArea().openProfileTarget(userId, CircleShape, onEvent),
+            modifier = modifier.messageArea().openSenderTarget(userId, chatId, CircleShape, onEvent),
             placeholderIcon = avatar.placeholderIcon,
         )
     } else {

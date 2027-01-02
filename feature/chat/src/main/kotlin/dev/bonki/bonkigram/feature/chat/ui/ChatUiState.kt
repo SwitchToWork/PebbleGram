@@ -339,7 +339,8 @@ sealed interface ChatItem {
      * @property headlineLength the length of a channel post's first line where it is a short headline, wholly bold and
      *   followed by more text ([headlineLength]), set large (§13.7); 0 for none.
      * @property senderUserId the user who sent an incoming message in a group chat, whose profile their avatar and name
-     *   open ([ChatEvent.OpenProfile]); null for other messages, and for senders that are chats.
+     *   open ([ChatEvent.OpenProfile]); null for other messages, and for senders that are chats (whose chat
+     *   [senderChatId] opens).
      * @property selfDestructSeconds how long after it was read the message deletes itself (a secret chat's timer when
      *   it was sent), shown with the time; null if it does not. TDLib gives no update as the time runs down once it is
      *   read, so the bubble shows the timer itself, not a countdown.
@@ -412,6 +413,8 @@ sealed interface ChatItem {
         val resendWait: ResendWait? = null,
         val isRefusedBySlowMode: Boolean = false,
         val senderUserId: Long? = null,
+        /** The chat that sent an incoming message in a group chat (a channel posting there), which a tap opens. */
+        val senderChatId: Long? = null,
         val selfDestructSeconds: Int? = null,
         val thread: ThreadLink? = null,
         val keyboard: BotKeyboard? = null,

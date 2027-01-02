@@ -3,6 +3,7 @@
     <!-- Conversation top bar (ChatTopBar) -->
     <string name="chat_back">Back</string>
     <!-- What tapping the title of a private chat does, spoken by screen readers ("double-tap to open profile"). -->
+    <string name="chat_open_chat">Open channel</string>
     <string name="chat_open_profile">Open profile</string>
     <!-- What tapping the title of a group or channel does, spoken by screen readers. -->
     <string name="chat_open_info">Open info</string>
