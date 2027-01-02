@@ -192,10 +192,13 @@ internal class ChatBotCommands(
             composer.mode,
         ) { words, mode -> words to mode }
             .flatMapLatest { (words, mode) ->
+                val mention = words.mention
                 when {
                     mode is ComposerMode.Editing -> flowOf(null)
+
                     // A mention being typed: the chat's members, as entinyGram's mention list shows them.
-                    words.mention != null -> mentionSuggestions(words.mention)
+                    mention != null -> mentionSuggestions(mention)
+
                     else -> commandSuggestions(words)
                 }
             }.distinctUntilChanged()
@@ -204,8 +207,17 @@ internal class ChatBotCommands(
     /** The commands for the command being typed, then the snippets for the "/" word before the cursor. */
     private fun commandSuggestions(words: TypedWords): Flow<CommandSuggestions?> =
         combine(commands, sources.snippets.snippets) { commands, snippets ->
-            val matching = words.command?.let(commands::startingWith).orEmpty().toImmutableList()
-            val named = words.snippet?.query?.let(snippets::namedFrom).orEmpty().toImmutableList()
+            val matching =
+                words.command
+                    ?.let(commands::startingWith)
+                    .orEmpty()
+                    .toImmutableList()
+            val named =
+                words.snippet
+                    ?.query
+                    ?.let(snippets::namedFrom)
+                    .orEmpty()
+                    .toImmutableList()
             if (matching.isEmpty() && named.isEmpty()) {
                 null
             } else {
@@ -239,10 +251,14 @@ internal class ChatBotCommands(
         member: GroupMember,
         known: ImmutableMap<Long, User>,
     ): MentionCandidate? {
-        val userId = (member.sender as? MessageSender.User)?.userId ?: return null
-        val user = known[userId] ?: return null
-        val username = user.usernames.firstOrNull() ?: return null
-        return MentionCandidate(userId, user.fullName(), username, user.profilePhoto)
+        val userId = (member.sender as? MessageSender.User)?.userId
+        val user = userId?.let(known::get)
+        val username = user?.usernames?.firstOrNull()
+        return if (user != null && username != null) {
+            MentionCandidate(user.id, user.fullName(), username, user.profilePhoto)
+        } else {
+            null
+        }
     }
 
     /** The command, the snippet name and the mention being typed in the field, each null when there is none. */

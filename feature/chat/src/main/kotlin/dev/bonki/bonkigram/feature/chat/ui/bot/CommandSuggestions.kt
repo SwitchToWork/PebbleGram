@@ -263,6 +263,7 @@ internal class CommandSuggestionsState {
      * Handles [event] for the [suggestions] shown: true if it picked, sent or inserted a command, inserted a snippet
      * (through [bots]) or hid them, so the field does not act on it too.
      */
+    @Suppress("CyclomaticComplexMethod") // One branch per key the pane answers.
     fun onKeyEvent(
         event: KeyEvent,
         suggestions: CommandSuggestions?,

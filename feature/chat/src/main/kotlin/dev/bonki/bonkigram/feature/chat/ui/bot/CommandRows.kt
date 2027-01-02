@@ -192,6 +192,7 @@ private fun highlighted(
  * A member suggested for the mention being typed: their avatar, name and "@username", the part the typed letters
  * matched in the accent color; a tap puts the mention in place of the "@word" ([onInsert]).
  */
+@Suppress("LongParameterList") // A row's member, its highlight, its states and what a tap does.
 @Composable
 internal fun MentionSuggestionRow(
     member: MentionCandidate,
