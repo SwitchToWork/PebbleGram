@@ -363,6 +363,8 @@
     <string name="settings_private_dns">Private DNS</string>
     <string name="settings_private_dns_summary">DNS-over-TLS hostname the device resolves through, e.g. dns.google</string>
     <string name="settings_private_dns_hint">dns.google</string>
+    <string name="settings_extreme_speed">Extreme speed</string>
+    <string name="settings_extreme_speed_summary">More parallel sessions for downloads and uploads, as TDLib allows</string>
     <string name="settings_disable_secure_flag">Disable FLAG_SECURE</string>
     <string name="settings_disable_secure_flag_summary">Allows screenshots and screen recording of view-once media and protected content</string>
     <string name="settings_section_translator">Translator</string>

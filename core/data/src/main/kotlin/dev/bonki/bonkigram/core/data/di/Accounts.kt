@@ -360,6 +360,7 @@ class Accounts internal constructor(
             client.start()
             // The application starts the first account's with the other starters, off the main thread.
             component.networkTypeReporter().start()
+            component.extremeSpeed().start()
         }
         return account
     }

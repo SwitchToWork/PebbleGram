@@ -233,6 +233,8 @@ class BonkiGramApplication :
                 accounts.firstAccount.component
                     .networkTypeReporter()
                     .start()
+                // "Extreme speed": TDLib's parallel sessions while the setting is on, applied at every login.
+                accounts.firstAccount.component.extremeSpeed().start()
                 // foss: starts or stops the "Keep connected" service as its setting and the login change; gms:
                 // registers the push token with Telegram at every login and deletes it at logout.
                 backgroundConnection.get().start()

@@ -43,6 +43,7 @@ internal fun BonkiFeaturesRoute(
     disableSecureFlagViewModel: DisableSecureFlagViewModel = hiltViewModel(),
     privateDnsViewModel: PrivateDnsViewModel = hiltViewModel(),
     bypassProtectedViewModel: BypassProtectedViewModel = hiltViewModel(),
+    extremeSpeedViewModel: ExtremeSpeedViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -69,6 +70,7 @@ internal fun BonkiFeaturesRoute(
         disableSecureFlagViewModel.errors,
         privateDnsViewModel.errors,
         bypassProtectedViewModel.errors,
+        extremeSpeedViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -106,6 +108,7 @@ internal fun BonkiFeaturesRoute(
         disableSecureFlag = disableSecureFlagViewModel.enabled.collectAsStateWithLifecycle().value,
         privateDnsHost = privateDnsViewModel.host.collectAsStateWithLifecycle().value,
         bypassProtected = bypassProtectedViewModel.enabled.collectAsStateWithLifecycle().value,
+        extremeSpeed = extremeSpeedViewModel.enabled.collectAsStateWithLifecycle().value,
         onHideStickerTimeChange = stickerTimeSettingViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
         stickerProblem = stickerProblem,
@@ -162,10 +165,12 @@ internal fun BonkiFeaturesScreen(
     disableSecureFlag: Boolean? = null,
     privateDnsHost: String? = null,
     bypassProtected: Boolean? = null,
+    extremeSpeed: Boolean? = null,
     onAutoTranslateChange: (Boolean) -> Unit = {},
     onDisableSecureFlagChange: (Boolean) -> Unit = {},
     onPrivateDnsHostChange: (String) -> Unit = {},
     onBypassProtectedChange: (Boolean) -> Unit = {},
+    onExtremeSpeedChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
     stickerProblem: String? = null,
 ) {
@@ -189,6 +194,7 @@ internal fun BonkiFeaturesScreen(
         ) {
             disableSecureFlag?.let { disableSecureFlagItem(it, onDisableSecureFlagChange) }
             bypassProtected?.let { bypassProtectedItem(it, onBypassProtectedChange) }
+            extremeSpeed?.let { extremeSpeedItem(it, onExtremeSpeedChange) }
             privateDnsHost?.let { privateDnsItem(it, onPrivateDnsHostChange) }
         }
         SettingsGroup(

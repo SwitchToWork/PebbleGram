@@ -16,6 +16,7 @@ import dev.bonki.bonkigram.core.domain.repository.CleanLinksRepository
 import dev.bonki.bonkigram.core.domain.repository.ComposerSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.ContactSyncSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.DeviceContactsRepository
+import dev.bonki.bonkigram.core.domain.repository.ExtremeSpeedRepository
 import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
 import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.repository.KeywordAlertsRepository
@@ -101,4 +102,7 @@ interface AccountDependencies {
 
     /** "Protected chats" (entinyGram's protected chats bypass): protected messages offered as saveable. */
     fun bypassProtectedRepository(): BypassProtectedRepository
+
+    /** "Extreme speed" (TenSeiGram's boost): TDLib's parallel sessions, while the setting is on. */
+    fun extremeSpeedRepository(): ExtremeSpeedRepository
 }

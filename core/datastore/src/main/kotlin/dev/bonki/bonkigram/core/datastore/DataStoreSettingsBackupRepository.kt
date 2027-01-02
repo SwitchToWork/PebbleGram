@@ -194,6 +194,7 @@ internal val BackedUpSettings: Set<String> =
         "bonki.disable_secure_flag",
         "bonki.private_dns_host",
         "bonki.bypass_protected_content",
+        "bonki.extreme_speed",
         "proxy.auto_switch",
         "share.chats_shown_first",
         "stickers.suggestions",

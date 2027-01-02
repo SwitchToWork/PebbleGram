@@ -3,6 +3,7 @@ package dev.bonki.bonkigram.core.data.di
 import dagger.BindsInstance
 import dagger.Component
 import dev.bonki.bonkigram.core.common.ApplicationScope
+import dev.bonki.bonkigram.core.data.repository.TdlibExtremeSpeed
 import dev.bonki.bonkigram.core.data.repository.TdlibNetworkTypeReporter
 import dev.bonki.bonkigram.core.data.repository.TdlibUpdateCache
 import dev.bonki.bonkigram.core.domain.repository.AccountRepositories
@@ -26,6 +27,8 @@ interface AccountComponent : AccountRepositories {
     fun updateCaches(): Set<@JvmSuppressWildcards TdlibUpdateCache>
 
     fun networkTypeReporter(): TdlibNetworkTypeReporter
+
+    fun extremeSpeed(): TdlibExtremeSpeed
 
     @Component.Factory
     interface Factory {
