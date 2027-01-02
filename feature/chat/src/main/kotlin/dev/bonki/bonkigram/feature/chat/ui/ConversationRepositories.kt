@@ -2,6 +2,7 @@ package dev.bonki.bonkigram.feature.chat.ui
 
 import dev.bonki.bonkigram.core.domain.repository.AttachmentRepository
 import dev.bonki.bonkigram.core.domain.repository.ChatRepository
+import dev.bonki.bonkigram.core.domain.repository.GroupInfoRepository
 import dev.bonki.bonkigram.core.domain.repository.GroupRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewRepository
 import dev.bonki.bonkigram.core.domain.repository.MessageRepository
@@ -24,4 +25,6 @@ internal class ConversationRepositories(
     val attachments: AttachmentRepository,
     val linkPreviews: LinkPreviewRepository? = null,
     val zalgoFilter: Flow<Boolean> = flowOf(false),
+    // The chat's members, for the mentions being typed ("@ali"); null where none are looked up.
+    val groupInfo: GroupInfoRepository? = null,
 )

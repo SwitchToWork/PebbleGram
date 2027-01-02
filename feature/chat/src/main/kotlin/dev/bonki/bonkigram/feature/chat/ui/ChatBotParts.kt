@@ -49,7 +49,7 @@ internal class ChatBotParts(
             onEffect = parts.onEffect,
             log = log,
             confirmsCommands = confirmsCommands,
-            groups = repositories.groups,
+            groups = repositories.groupInfo,
         )
 
     /** What a bot's Mini App button in this chat opens, for the reply keyboard and the inline results' button. */

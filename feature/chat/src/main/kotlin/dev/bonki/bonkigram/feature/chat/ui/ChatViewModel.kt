@@ -45,6 +45,7 @@ import dev.bonki.bonkigram.core.domain.repository.FileRepository
 import dev.bonki.bonkigram.core.domain.repository.GhostModeOff
 import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
 import dev.bonki.bonkigram.core.domain.repository.GiveawayRepository
+import dev.bonki.bonkigram.core.domain.repository.GroupInfoRepository
 import dev.bonki.bonkigram.core.domain.repository.GroupRepository
 import dev.bonki.bonkigram.core.domain.repository.HideSponsoredOff
 import dev.bonki.bonkigram.core.domain.repository.HideSponsoredRepository
@@ -399,6 +400,8 @@ class ChatViewModel internal constructor(
     private val hideSponsoredOn: Flow<Boolean> = flowOf(false),
     /** Zalgo filter (entinyGram FE114): on while glitch text is stripped from what is sent. */
     private val zalgoFilterOn: Flow<Boolean> = flowOf(false),
+    // The chat's members, for the mentions being typed ("@ali"); null where none are looked up.
+    private val groupInfoRepository: GroupInfoRepository? = null,
 ) : ViewModel() {
     @AssistedInject
     constructor(
@@ -412,6 +415,7 @@ class ChatViewModel internal constructor(
         composerSettings: ComposerSettingsRepository,
         userRepository: UserRepository,
         groupRepository: GroupRepository,
+        groupInfoRepository: GroupInfoRepository,
         chatActionRepository: ChatActionRepository,
         fileRepository: FileRepository,
         searchRepository: SearchRepository,
@@ -513,6 +517,7 @@ class ChatViewModel internal constructor(
         ghostModeOn = ghostMode.ghostMode,
         hideSponsoredOn = hideSponsored.hidden,
         zalgoFilterOn = zalgoFilter.enabled,
+        groupInfoRepository = groupInfoRepository,
     )
 
     /**
@@ -618,6 +623,7 @@ class ChatViewModel internal constructor(
             attachments = thread.attachments(attachmentRepository),
             linkPreviews = linkPreviews,
             zalgoFilter = zalgoFilterOn,
+            groupInfo = groupInfoRepository,
         )
 
     private val files = ChatFiles(fileRepository, viewModelScope) { effectChannel.trySend(ChatEffect.ShowError(it)) }
