@@ -415,7 +415,7 @@ class ChatViewModel internal constructor(
         composerSettings: ComposerSettingsRepository,
         userRepository: UserRepository,
         groupRepository: GroupRepository,
-        groupInfoRepository: GroupInfoRepository,
+        groupInfoRepository: GroupInfoRepository? = null,
         chatActionRepository: ChatActionRepository,
         fileRepository: FileRepository,
         searchRepository: SearchRepository,
